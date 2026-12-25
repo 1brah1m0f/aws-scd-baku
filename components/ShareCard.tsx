@@ -1,46 +1,51 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { EVENT, TOPICS } from '@/lib/event';
-import { FONT, raster } from '@/lib/dots';
+import { CARDS, SIZES, THEMES, TONE, VERBS, paint, setFont } from '@/lib/cards';
+import { FONT } from '@/lib/dots';
+import s from './ShareCard.module.css';
 
-const W = 1080, H = 1350, GAP = 9;
-
-function paint(c: CanvasRenderingContext2D, name: string, topic: string, mx: number, my: number) {
-  c.fillStyle = '#f04e00'; c.fillRect(0, 0, W, H);
-  const cols = W / GAP, rows = 96, words = (name.trim() || 'Sənin adın').split(/\s+/);
-  const lines = words.length > 3 ? [words.slice(0, 2).join(' '), words.slice(2).join(' ')] : words;
-  const v = raster(cols, rows, (g) => {
-    g.font = `800 100px ${FONT}`;
-    const size = Math.min((rows * 0.94) / lines.length / 0.98, ...lines.map((l) => (cols * 0.88 * 100) / g.measureText(l).width));
-    g.font = `800 ${size}px ${FONT}`;
-    lines.forEach((l, i) => g.fillText(l, cols / 2, rows / 2 + (i - (lines.length - 1) / 2) * size * 0.98 + size * 0.33));
-  });
-  c.fillStyle = '#131416'; c.beginPath();
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-    const px = (x + 0.5) * GAP, py = 210 + y * GAP, f = Math.max(0, 1 - Math.hypot(px - mx, py - my) / 260) ** 2;
-    const r = GAP * Math.min(0.55, 0.1 + v[y * cols + x] * 0.4 + f * 0.22);
-    c.moveTo(px + r, py); c.arc(px, py, r, 0, 6.2832);
-  }
-  c.fill();
-  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-  c.font = `600 46px ${FONT}`; c.fillText('Mən gəlirəm', 60, 118);
-  c.textAlign = 'right'; c.font = `500 34px ${FONT}`; c.fillText(topic, W - 60, 116);
-  c.textAlign = 'left'; c.font = `700 62px ${FONT}`;
-  c.fillText('AWS Student', 60, 1176); c.fillText('Community Day Odlar Yurdu', 60, 1244);
-  c.font = `500 34px ${FONT}`; c.fillText(`${EVENT.dateText}, ${EVENT.timeText}`, 60, 1302);
-}
+const LIST = CARDS.filter((c) => c.id !== 'elan');
+type Size = 'post' | 'story';
 
 export default function ShareCard() {
-  const ref = useRef<HTMLCanvasElement>(null), m = useRef([-999, -999]);
-  const [name, setName] = useState(''), [topic, setTopic] = useState(TOPICS[1].name);
-  const draw = () => { const c = ref.current?.getContext('2d'); if (c) paint(c, name, topic, m.current[0], m.current[1]); };
-  useEffect(() => { draw(); document.fonts.load(`800 40px ${FONT}`, 'Aaəğış').then(draw); });
+  const big = useRef<HTMLCanvasElement>(null), strip = useRef<HTMLDivElement>(null);
+  const ptr = useRef({ x: 0, y: 0, f: 0, on: false });
+  const [card, setCard] = useState('portret'), [name, setName] = useState(''), [friend, setFriend] = useState('');
+  const [verb, setVerb] = useState(VERBS[0]), [tone, setTone] = useState<Record<string, string>>(TONE), [size, setSize] = useState<Size>('post');
+  const [photo, setPhoto] = useState<{ img: ImageBitmap } | null>(null), [ready, setReady] = useState(0), [err, setErr] = useState('');
+  const opt = (id: string) => ({ name, friend, verb, size, photo, theme: tone[id] });
 
+  useEffect(() => { Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px ${FONT}`, 'Aaəğış'))).then(() => { setFont(FONT); setReady(1); }); }, []);
+
+  // kiçik nümunələr
+  useEffect(() => {
+    strip.current?.querySelectorAll('canvas').forEach((cv) => {
+      const [w, h] = SIZES[size]; cv.width = w / 3; cv.height = h / 3;
+      const c = cv.getContext('2d')!; c.scale(1 / 3, 1 / 3); paint(c, cv.dataset.c!, { ...opt(cv.dataset.c!), t: 0.6 });
+    });
+  }, [name, friend, verb, size, photo, tone, ready]);
+
+  // böyük kart: yalnız ekranda görünəndə hərəkət edir
+  useEffect(() => {
+    const cv = big.current!, c = cv.getContext('2d')!, p = ptr.current; let raf = 0, last = 0;
+    const draw = (t: number) => paint(c, card, { ...opt(card), t, ptr: p });
+    draw(0.6);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const loop = (n: number) => { raf = requestAnimationFrame(loop); p.f += ((p.on ? 1 : 0) - p.f) * 0.14; if (n - last > 30) { last = n; draw(n / 1000); } };
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); }); io.observe(cv);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, [card, name, friend, verb, size, photo, tone, ready]);
+
+  const pick = async (f?: File) => {
+    if (!f) return;
+    try { setPhoto({ img: await createImageBitmap(f) }); setCard('portret'); setErr(''); } catch { setErr('Bu şəkil açılmadı, JPG və ya PNG seç.'); }
+  };
   const save = () => {
-    m.current = [-999, -999]; draw();
-    ref.current!.toBlob(async (b) => {
+    const cv = document.createElement('canvas'); [cv.width, cv.height] = SIZES[size];
+    paint(cv.getContext('2d')!, card, { ...opt(card), t: 0.6 });
+    cv.toBlob(async (b) => {
       if (!b) return;
-      const f = new File([b], 'aws-scd-baku.png', { type: 'image/png' });
+      const f = new File([b], 'aws-scd-odlar-yurdu.png', { type: 'image/png' });
       if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) {
         try { await navigator.share({ files: [f] }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
       }
@@ -48,24 +53,37 @@ export default function ShareCard() {
       a.href = u; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
     });
   };
+  const move = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const b = e.currentTarget.getBoundingClientRect(), [w, h] = SIZES[size];
+    Object.assign(ptr.current, { x: ((e.clientX - b.left) / b.width) * w, y: ((e.clientY - b.top) / b.height) * h, on: true });
+  };
+  const out = () => { ptr.current.on = false; };
+  const seg = (list: [string, string][], v: string, set: (v: string) => void) => <div className="seg">{list.map(([k, l]) => <button type="button" key={k} aria-pressed={k === v} onClick={() => set(k)}>{l}</button>)}</div>;
+
   return (
-    <div className="share">
-      <div>
+    <div className={s.box}>
+      <div className={s.text}>
         <h2>Gəldiyini göstər</h2>
-        <p className="lead">Adını yaz, kart dərhal hazır olsun. Instagram və LinkedIn üçün şəkil kimi yüklənir.</p>
-        <form onSubmit={(e) => { e.preventDefault(); save(); }}>
-          <label htmlFor="nm">Ad və soyad</label>
-          <input id="nm" value={name} maxLength={32} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="Məsələn, Aysel Quliyeva" />
-          <fieldset><legend>Ən çox maraqlandığın mövzu</legend>
-            <div className="seg">{TOPICS.map((t) => <button type="button" key={t.name} aria-pressed={t.name === topic} onClick={() => setTopic(t.name)}>{t.name}</button>)}</div>
-          </fieldset>
-          <button className="btn" type="submit">Kartı yüklə</button>
-          <p className="note">Kart yalnız paylaşmaq üçündür, qeydiyyatı əvəz etmir. Adın heç yerə göndərilmir.</p>
-        </form>
+        <p className="lead">Dizaynı seç, adını yaz, istəsən şəklini əlavə et. Post və ya story kimi paylaş.</p>
       </div>
-      <canvas ref={ref} width={W} height={H} role="img" aria-label={`Paylaşım kartı: ${name || 'sənin adın'}, ${topic}`}
-        onPointerMove={(e) => { const b = e.currentTarget.getBoundingClientRect(); m.current = [((e.clientX - b.left) / b.width) * W, ((e.clientY - b.top) / b.height) * H]; draw(); }}
-        onPointerLeave={() => { m.current = [-999, -999]; draw(); }} />
+      <form className={s.form} onSubmit={(e) => { e.preventDefault(); save(); }}>
+        <label htmlFor="nm">Ad və soyad</label>
+        <input id="nm" value={name} maxLength={32} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="Məsələn, Aysel Quliyeva" />
+        {card === 'cagiris' && <><label htmlFor="fr">Kimi çağırırsan?</label><input id="fr" value={friend} maxLength={20} onChange={(e) => setFriend(e.target.value)} placeholder="Dostunun adı" /></>}
+        {card === 'portret' && <div><label className={`btn line ${s.file}`}>{photo ? 'Şəkli dəyiş' : 'Şəklini əlavə et'}<input type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0])} /></label>{err && <p role="alert">{err}</p>}</div>}
+        <span className={s.lb}>Yazı</span>{seg(VERBS.map((v) => [v, v]), verb, setVerb)}
+        <span className={s.lb}>Rəng</span>{seg(Object.entries(THEMES).map(([k, t]) => [k, t.label]), tone[card], (k) => setTone({ ...tone, [card]: k }))}
+        <span className={s.lb}>Ölçü</span>{seg([['post', 'Post'], ['story', 'Story']], size, (v) => setSize(v as Size))}
+        <button className={`btn ${s.go}`} type="submit">Yüklə və paylaş</button>
+        <p className="note">Kart qeydiyyatı əvəz etmir. Adın və şəklin heç yerə göndərilmir.</p>
+      </form>
+      <div className={s.view}>
+        <canvas ref={big} width={SIZES[size][0]} height={SIZES[size][1]} role="img" aria-label={`Paylaşım kartı: ${name || 'sənin adın'}, ${verb}`}
+          onPointerMove={move} onPointerDown={move} onPointerLeave={out} onPointerCancel={out} />
+        <div className={s.strip} ref={strip} role="group" aria-label="Dizayn seç">
+          {LIST.map((c) => <button type="button" key={c.id} aria-pressed={c.id === card} onClick={() => setCard(c.id)}><canvas data-c={c.id} aria-hidden />{c.name}</button>)}
+        </div>
+      </div>
     </div>
   );
 }
