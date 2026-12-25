@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Countdown from '@/components/Countdown';
 import Topics from '@/components/Topics';
 import Program from '@/components/Program';
+import Speakers from '@/components/Speakers';
 import ShareCard from '@/components/ShareCard';
 import { EVENT, PROGRAM } from '@/lib/event';
 
@@ -52,9 +53,9 @@ export default function Page() {
 
         <section className="band" id="movzular"><h2>Mövzular</h2><Topics /></section>
         <section className="band grey" id="proqram"><h2>Proqram</h2><Program /></section>
-        <section className="band" id="kart"><ShareCard /></section>
+        <section className="band" id="spikerler"><h2>Spikerlər</h2><Speakers /></section>
 
-        <section className="band grey two" id="spikerler">
+        <section className="band grey two" id="muraciet">
           <div>
             <h2>Spiker yerləri açıqdır</h2>
             <p className="lead">AWS ilə nəsə qurmusansa və ya karyera yolunu bölüşmək istəyirsənsə, müraciət et. Səhnə təcrübəsi şərt deyil, çıxışı hazırlamağa komanda kömək edir.</p>
@@ -62,6 +63,8 @@ export default function Page() {
           </div>
           <ul className="rows">{PROGRAM.filter((s) => s.open).map((s) => <li key={s.id}><time>{s.from}</time><b>{s.title}</b><span>açıq</span></li>)}</ul>
         </section>
+
+        <section className="band" id="kart"><ShareCard /></section>
 
         <section className="band ink two" id="sponsorlar">
           <div>

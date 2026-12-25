@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { left } from './Countdown';
 import { EVENT } from '@/lib/event';
 
-const LINKS = [['movzular', 'Mövzular'], ['proqram', 'Proqram'], ['kart', 'Kart'], ['spikerler', 'Spikerlər'], ['sponsorlar', 'Sponsorlar']];
+const LINKS = [['movzular', 'Mövzular'], ['proqram', 'Proqram'], ['spikerler', 'Spikerlər'], ['kart', 'Kart'], ['sponsorlar', 'Sponsorlar']];
 
 export default function Header() {
   const [t, setT] = useState(''), [past, setPast] = useState(false), [act, setAct] = useState('');
