@@ -1,0 +1,72 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { EVENT, PROGRAM, Session, at } from '@/lib/event';
+
+const HALLS = ['Hamısı', 'Əsas zal', 'Workshop'], KEY = 'scd-plan';
+
+const ics = (list: Session[]) => {
+  const z = (t: number) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), esc = (s: string) => s.replace(/[\\;,]/g, '\\$&');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AWS SCD Baku//AZ',
+    ...list.flatMap((s) => ['BEGIN:VEVENT', `UID:${s.id}@aws-scd-baku`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(at(s.from))}`, `DTEND:${z(at(s.to))}`, `SUMMARY:${esc(s.title)}`, `LOCATION:${esc(s.hall)}`, `DESCRIPTION:${esc(EVENT.name + '. ' + s.text)}`, 'END:VEVENT']),
+    'END:VCALENDAR'].join('\r\n');
+};
+
+export default function Program() {
+  const [hall, setHall] = useState(HALLS[0]), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0);
+  useEffect(() => {
+    try { const p = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(p)) setPlan(p); } catch {}
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const toggle = (s: Session) => {
+    // eyni vaxtda gedən iki sessiyadan yalnız biri planda qalır
+    const clash = PROGRAM.filter((o) => o.id !== s.id && at(o.from) < at(s.to) && at(s.from) < at(o.to)).map((o) => o.id);
+    const next = plan.includes(s.id) ? plan.filter((i) => i !== s.id) : [...plan.filter((i) => !clash.includes(i)), s.id];
+    setPlan(next);
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+  };
+  const save = () => {
+    const u = URL.createObjectURL(new Blob([ics(mine)], { type: 'text/calendar' })), a = document.createElement('a');
+    a.href = u; a.download = 'aws-scd-baku.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  };
+
+  const mine = PROGRAM.filter((s) => plan.includes(s.id));
+  const list = PROGRAM.filter((s) => hall === HALLS[0] || s.hall === hall || s.hall === 'Foye');
+  const times = [...new Set(list.map((s) => s.from))];
+
+  return (
+    <div className="prog">
+      <div>
+        <div className="seg" role="group" aria-label="Zal üzrə seç">{HALLS.map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
+        <ol className="slots">
+          {times.map((t) => (
+            <li key={t}>
+              <time>{t}</time>
+              <div className="cards">{list.filter((s) => s.from === t).map((s) => {
+                const on = plan.includes(s.id), live = now >= at(s.from) && now < at(s.to);
+                return (
+                  <button key={s.id} className="sess" aria-pressed={on} onClick={() => toggle(s)}>
+                    <b>{s.title}</b><span>{s.text}</span>
+                    <small>{s.hall}, {s.to}-dək{live && <em>indi gedir</em>}</small><i aria-hidden />
+                  </button>
+                );
+              })}</div>
+            </li>
+          ))}
+        </ol>
+        <p className="note">İlkin proqramdır, saatlar və mövzular dəyişə bilər.</p>
+      </div>
+      <aside className="plan" aria-live="polite">
+        <h3>Mənim planım</h3>
+        {mine.length ? (
+          <>
+            <ul>{mine.map((s) => <li key={s.id}><time>{s.from}</time><span>{s.title}</span><button onClick={() => toggle(s)} aria-label={`${s.title} sessiyasını plandan çıxar`}>Sil</button></li>)}</ul>
+            <button className="btn" onClick={save}>Təqvimə yüklə</button>
+          </>
+        ) : <p>Sessiyaya toxun, bura düşsün. Üst-üstə düşən sessiyaları sayt özü əvəz edir. Hazır planı telefonun təqviminə yükləyə bilərsən.</p>}
+      </aside>
+    </div>
+  );
+}

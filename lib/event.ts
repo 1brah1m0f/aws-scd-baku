@@ -1,0 +1,40 @@
+// Saytda dəyişəcək hər şey bu fayldadır.
+export const EVENT = {
+  name: 'AWS Student Community Day Bakı',
+  start: '2027-04-15T09:00:00+04:00',
+  end: '2027-04-15T17:30:00+04:00',
+  dateText: '15 aprel 2027, cümə axşamı',
+  timeText: '09:00',
+  place: 'Bakı, məkan tezliklə elan olunacaq',
+  host: 'AWS Student Builder Group, Odlar Yurdu Universiteti',
+  // Link yazılana qədər düymə yerinə "tezliklə" qeydi görünür
+  registerUrl: '',
+  speakerUrl: '',
+  sponsorUrl: '',
+};
+
+export type Session = { id: string; from: string; to: string; title: string; text: string; hall: string; open?: boolean };
+
+// İlkin proqram. open: spiker yeri hələ boşdur
+export const PROGRAM: Session[] = [
+  { id: 'reg', from: '09:00', to: '10:00', title: 'Qeydiyyat', text: 'Beyc, qəhvə, stendlər', hall: 'Foye' },
+  { id: 'open', from: '10:00', to: '10:20', title: 'Açılış', text: 'Təşkilatçılar və qonaqlar', hall: 'Əsas zal' },
+  { id: 'key', from: '10:20', to: '11:00', title: 'Əsas çıxış', text: 'Bulud və süni intellekt tələbəyə nə verir', hall: 'Əsas zal', open: true },
+  { id: 'cloud', from: '11:10', to: '12:30', title: 'AWS-də ilk layihə', text: 'Hesab açmaqdan işləyən sayta qədər', hall: 'Əsas zal', open: true },
+  { id: 'ws1', from: '11:10', to: '12:30', title: 'Workshop: Amazon Bedrock', text: 'Öz sənədlərinə cavab verən köməkçi qururuq. 1-ci qrup', hall: 'Workshop' },
+  { id: 'lunch', from: '12:30', to: '13:30', title: 'Nahar', text: 'Stendlər və tanışlıq', hall: 'Foye' },
+  { id: 'sls', from: '13:30', to: '14:50', title: 'Serverless və CI/CD', text: 'Koddan canlı məhsula qədər', hall: 'Əsas zal', open: true },
+  { id: 'ws2', from: '13:30', to: '14:50', title: 'Workshop: Amazon Bedrock', text: 'Səhərki sessiyanın təkrarı. 2-ci qrup', hall: 'Workshop' },
+  { id: 'light', from: '15:00', to: '15:50', title: 'Qısa çıxışlar', text: 'Tələbə layihələri, hər birinə 7 dəqiqə', hall: 'Əsas zal', open: true },
+  { id: 'panel', from: '16:00', to: '17:00', title: 'Panel: ilk işə gedən yol', text: 'Şirkətlər və məzunlar sualları cavablandırır', hall: 'Əsas zal' },
+  { id: 'end', from: '17:00', to: '17:30', title: 'Bağlanış', text: 'Yekun və sərbəst tanışlıq', hall: 'Əsas zal' },
+];
+
+export const TOPICS = [
+  { name: 'Bulud əsasları', text: 'Server, yaddaş və şəbəkə buludda necə işləyir. Sıfırdan başlayanlar üçün.', learn: ['Hesabı təhlükəsiz qurmaq', 'S3-də sayt yerləşdirmək', 'Xərcə nəzarət etmək'], flow: ['Brauzer', 'CloudFront', 'S3'] },
+  { name: 'Süni intellekt', text: 'Hazır modeldən öz sənədlərini bilən köməkçiyə qədər.', learn: ['Model seçmək', 'Cavabı sənədə əsaslandırmaq', 'Agent qurmaq'], flow: ['Sual', 'Sənəd axtarışı', 'Bedrock', 'Cavab'] },
+  { name: 'Serverless və DevOps', text: 'Kodu yazandan istifadəçi onu görənə qədər olan yol.', learn: ['Lambda ilə API yazmaq', 'Avtomatik deploy qurmaq', 'Logları oxumaq'], flow: ['Git push', 'Test', 'Deploy', 'Lambda'] },
+  { name: 'Karyera və startap', text: 'İlk iş, təcrübə və ideyanı məhsula çevirmək haqqında açıq söhbət.', learn: ['Layihəni düzgün göstərmək', 'Sertifikat seçmək', 'İlk istifadəçini tapmaq'], flow: ['Layihə', 'Portfolio', 'Təcrübə', 'İş'] },
+];
+
+export const at = (hm: string) => Date.parse(`${EVENT.start.slice(0, 10)}T${hm}:00+04:00`);
