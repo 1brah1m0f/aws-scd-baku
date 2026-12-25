@@ -26,7 +26,7 @@ function paint(c: CanvasRenderingContext2D, name: string, topic: string, mx: num
   c.font = `600 46px ${FONT}`; c.fillText('Mən gəlirəm', 60, 118);
   c.textAlign = 'right'; c.font = `500 34px ${FONT}`; c.fillText(topic, W - 60, 116);
   c.textAlign = 'left'; c.font = `700 62px ${FONT}`;
-  c.fillText('AWS Student', 60, 1176); c.fillText('Community Day Bakı', 60, 1244);
+  c.fillText('AWS Student', 60, 1176); c.fillText('Community Day Odlar Yurdu', 60, 1244);
   c.font = `500 34px ${FONT}`; c.fillText(`${EVENT.dateText}, ${EVENT.timeText}`, 60, 1302);
 }
 

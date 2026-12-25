@@ -25,7 +25,7 @@ export default function Header() {
   }, []);
   return (
     <nav className="nav" aria-label="Əsas menyu">
-      <a className="brand" href="#top">AWS SCD Bakı</a>
+      <a className="brand" href="#top">{EVENT.short}</a>
       <div className="links">{LINKS.map(([h, n]) => <a key={h} href={`#${h}`} aria-current={act === h ? 'true' : undefined}>{n}</a>)}</div>
       <span className={past ? 'mini on' : 'mini'} aria-hidden={!past}>{t}</span>
     </nav>

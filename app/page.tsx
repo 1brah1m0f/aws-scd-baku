@@ -20,7 +20,7 @@ const OFFER = [
 const FAQ = [
   ['Proqramlaşdırma bilməliyəm?', 'Xeyr. Bulud əsasları və karyera sessiyaları sıfırdan başlayanlar üçündür. Workshop üçün sadə kod oxuya bilmək kifayətdir.'],
   ['Nə gətirim?', 'Workshopa qatılacaqsansa, noutbuk və adapter.'],
-  ['Harada keçiriləcək?', 'Bakıda. Dəqiq ünvan təsdiqlənən kimi burada görünəcək.'],
+  ['Harada keçiriləcək?', `${EVENT.place}. Zal dəqiqləşəndə burada yazılacaq.`],
   ['Bütün günü qalmalıyam?', 'Yox, proqramdan yalnız sənə lazım olan hissəyə gələ bilərsən.'],
 ];
 
@@ -31,17 +31,18 @@ export default function Page() {
       <main id="top">
         <header className="hero">
           <div className="top">
-            <h1>AWS Student Community Day Bakı</h1>
+            <h1>{EVENT.name}</h1>
             <dl>
               <div><dt>Tarix</dt><dd>{EVENT.dateText}</dd></div>
               <div><dt>Başlayır</dt><dd>{EVENT.timeText}</dd></div>
-              <div><dt>Məkan</dt><dd>{EVENT.place}</dd></div>
+              <div><dt>Məkan</dt><dd><a href={EVENT.mapUrl} target="_blank" rel="noopener">{EVENT.place}</a></dd></div>
             </dl>
           </div>
           <Countdown />
           <div className="act">
-            <Link url={EVENT.registerUrl} text="Qeydiyyatdan keç" soon="Qeydiyyat tezliklə açılır" />
+            <Link url={EVENT.registerUrl} text={EVENT.registerText} soon="Qeydiyyat tezliklə açılır" />
             <a className="btn line" href={gcal} target="_blank" rel="noopener">Təqvimə əlavə et</a>
+            {EVENT.registerNote && <p className="note">{EVENT.registerNote}</p>}
           </div>
         </header>
 
@@ -76,7 +77,7 @@ export default function Page() {
           <div>{FAQ.map(([q, a]) => <details key={q} name="faq"><summary>{q}<i aria-hidden /></summary><p>{a}</p></details>)}</div>
         </section>
       </main>
-      <footer className="foot"><span>{EVENT.host}</span><span>{EVENT.dateText}, {EVENT.timeText}</span><a href="#top">Yuxarı</a></footer>
+      <footer className="foot"><span>{EVENT.host}</span><span>{EVENT.dateText}, {EVENT.timeText}</span><a href="https://oyu.luhive.com" target="_blank" rel="noopener">Luhive səhifəmiz</a><a href="#top">Yuxarı</a></footer>
     </>
   );
 }

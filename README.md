@@ -1,4 +1,4 @@
-# AWS Student Community Day Bakı
+# AWS Student Community Day Odlar Yurdu
 
 Tədbirin saytı. Next.js (App Router), TypeScript.
 
@@ -8,4 +8,4 @@ npm run dev
 ```
 
 Tarix, məkan, linklər, proqram və mövzular bir fayldadır: `lib/event.ts`.
-`registerUrl`, `speakerUrl` və `sponsorUrl` boş olduqda saytda düymə yerinə "tezliklə açılır" yazılır.
+`speakerUrl` və `sponsorUrl` boş olduqda (`registerUrl` də eləcə) saytda düymə yerinə "tezliklə açılır" yazılır.

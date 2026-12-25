@@ -1,14 +1,19 @@
 // Saytda dəyişəcək hər şey bu fayldadır.
 export const EVENT = {
-  name: 'AWS Student Community Day Bakı',
+  name: 'AWS Student Community Day Odlar Yurdu',
+  short: 'AWS SCD Odlar Yurdu',
   start: '2027-04-15T09:00:00+04:00',
   end: '2027-04-15T17:30:00+04:00',
   dateText: '15 aprel 2027, cümə axşamı',
   timeText: '09:00',
-  place: 'Bakı, məkan tezliklə elan olunacaq',
+  place: 'Odlar Yurdu Universiteti, Koroğlu Rəhimov küçəsi 13',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Odlar+Yurdu+Universiteti+Bak%C4%B1',
   host: 'AWS Student Builder Group, Odlar Yurdu Universiteti',
   // Link yazılana qədər düymə yerinə "tezliklə" qeydi görünür
-  registerUrl: '',
+  // Luhive-də tədbirin öz səhifəsi açılanda linki və düymə yazısını dəyiş
+  registerUrl: 'https://oyu.luhive.com',
+  registerText: 'Luhive-də qoşul',
+  registerNote: 'Qeydiyyat Luhive-də açılacaq. İndidən icmaya qoşul, xəbəri ilk sən al.',
   speakerUrl: '',
   sponsorUrl: '',
 };
