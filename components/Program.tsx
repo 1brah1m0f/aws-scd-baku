@@ -1,8 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { EVENT, HALLS, PROGRAM, Session, at } from '@/lib/event';
+import { ALL, MINE } from '@/lib/poster';
+import ProgramShare from './ProgramShare';
+import ps from './ProgramShare.module.css';
 
-const ALL = 'Hamısı', KEY = 'scd-plan';
+const KEY = 'scd-plan';
 
 const ics = (list: Session[]) => {
   const z = (t: number) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), esc = (s: string) => s.replace(/[\\;,]/g, '\\$&');
@@ -12,7 +15,7 @@ const ics = (list: Session[]) => {
 };
 
 export default function Program() {
-  const [hall, setHall] = useState(ALL), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false);
+  const [hall, setHall] = useState(ALL), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false), [share, setShare] = useState('');
   useEffect(() => {
     try { const p = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(p)) setPlan(p); } catch {}
     setNow(Date.now());
@@ -52,7 +55,10 @@ export default function Program() {
   return (
     <div className="prog">
       <div>
-        <div className="seg" role="group" aria-label="Zal üzrə seç">{[ALL, ...HALLS.map((h) => h.name)].map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
+        <div className={ps.bar}>
+          <div className="seg" role="group" aria-label="Zal üzrə seç">{[ALL, ...HALLS.map((h) => h.name)].map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
+          <button className={`btn hot ${ps.open}`} onClick={() => setShare(hall)}>Instagram üçün şəkil</button>
+        </div>
         {day.length > 0 && <div className="allday">{day.map(card)}</div>}
         <ol className="slots">
           {times.map((t) => (
@@ -70,9 +76,11 @@ export default function Program() {
           <>
             <ul>{mine.map((s) => <li key={s.id}><time>{s.from}</time><span>{s.title}</span><button onClick={() => toggle(s)} aria-label={`${s.title} sessiyasını plandan çıxar`}>Sil</button></li>)}</ul>
             {EVENT.date ? <button className="btn" onClick={save}>Təqvimə yüklə</button> : <button className="btn" onClick={copy}>{done ? 'Kopyalandı' : 'Planı kopyala'}</button>}
+            <button className={ps.mine} onClick={() => setShare(MINE)}>Planı şəkil kimi paylaş</button>
           </>
         ) : <p>Maraqlı sessiyaya toxun, bura düşsün. Eyni vaxta düşənlərdən biri qalır.</p>}
       </aside>
+      <ProgramShare mode={share} setMode={setShare} plan={mine} />
     </div>
   );
 }

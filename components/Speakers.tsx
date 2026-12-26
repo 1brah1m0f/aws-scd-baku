@@ -67,12 +67,15 @@ export default function Speakers() {
               <h3>{p.name}</h3>
               <p>{p.role}</p>
               <p className={s.topic}>{p.topic}</p>
-              {ses && <a href="#proqram"><b>{ses.hall}</b>, {times}</a>}
+              <div className={s.links}>
+                {ses && <a href="#proqram"><b>{ses.hall}</b>, {times}</a>}
+                {p.link && <a href={p.link} target="_blank" rel="noopener"><b>LinkedIn</b></a>}
+              </div>
             </li>
           );
         })}
       </ul>
-      {SPEAKERS.some((p) => p.sample) && <p className="note">Ad və mövzular nümunədir. Təsdiqlənən spikerlər burada elan olunacaq.</p>}
+      {SPEAKERS.some((p) => p.sample) && <p className="note">Üstündə Nümunə yazılan kartlar şərtidir. Təsdiqlənən spikerlər burada elan olunacaq.</p>}
     </>
   );
 }
