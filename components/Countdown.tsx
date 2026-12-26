@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { EVENT } from '@/lib/event';
+import { TARGET } from '@/lib/event';
 import { FONT, raster } from '@/lib/dots';
 
 const UNITS = ['gün', 'saat', 'dəqiqə', 'saniyə'];
 const two = (n: number) => String(n).padStart(2, '0');
 export const left = () => {
-  const s = Math.max(0, Math.ceil((Date.parse(EVENT.start) - Date.now()) / 1000));
+  const s = Math.max(0, Math.ceil((Date.parse(TARGET) - Date.now()) / 1000));
   return [String(Math.floor(s / 86400)), two(Math.floor(s / 3600) % 24), two(Math.floor(s / 60) % 60), two(s % 60)];
 };
 
@@ -80,7 +80,7 @@ export default function Countdown() {
     const loop = (t: number) => { draw(t); raf = seen ? requestAnimationFrame(loop) : 0; };
     const go = () => { if (!calm && !raf && seen) raf = requestAnimationFrame(loop); };
 
-    const say = () => { const v = left(); setSaid(`Tədbirə ${v[0]} gün ${v[1]} saat ${v[2]} dəqiqə qalıb`); };
+    const say = () => { const v = left(); setSaid(`${v[0]} gün ${v[1]} saat ${v[2]} dəqiqə qalıb`); };
     const tick = () => { if (left().join() !== shown) { aim(); if (calm) draw(0); } };
     const pos = (e: PointerEvent) => { const b = cv.getBoundingClientRect(); ptr.x = e.clientX - b.left; ptr.y = e.clientY - b.top; };
     const move = (e: PointerEvent) => { pos(e); ptr.on = true; };

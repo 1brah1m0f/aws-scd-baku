@@ -1,22 +1,28 @@
 // Saytda dəyişəcək hər şey bu fayldadır.
 export const EVENT = {
-  name: 'AWS Student Community Day Odlar Yurdu',
+  name: 'AWS Student Community Day',
+  fullName: 'AWS Student Community Day Odlar Yurdu',
   short: 'AWS SCD Odlar Yurdu',
-  start: '2027-04-15T09:00:00+04:00',
-  end: '2027-04-15T17:30:00+04:00',
-  dateText: '15 aprel 2027, cümə axşamı',
-  timeText: '09:00',
-  place: 'Odlar Yurdu Universiteti, Koroğlu Rəhimov küçəsi 13',
+  // Dəqiq gün bilinəndə yaz: '2027-04-15'. Onda geri sayım o günə keçir, təqvim düymələri açılır.
+  date: '',
+  month: '2027-04',
+  monthText: 'Aprel 2027',
+  host: 'Odlar Yurdu Universiteti',
+  address: 'Koroğlu Rəhimov küçəsi 13, Bakı',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Odlar+Yurdu+Universiteti+Bak%C4%B1',
-  host: 'AWS Student Builder Group, Odlar Yurdu Universiteti',
-  // Link yazılana qədər düymə yerinə "tezliklə" qeydi görünür
+  mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=49.8500%2C40.3932%2C49.8660%2C40.4022&layer=mapnik&marker=40.39774%2C49.85803',
+  url: 'https://aws-scd-baku.vercel.app',
+  luhive: 'https://oyu.luhive.com',
   // Luhive-də tədbirin öz səhifəsi açılanda linki və düymə yazısını dəyiş
   registerUrl: 'https://oyu.luhive.com',
   registerText: 'Luhive-də qoşul',
-  registerNote: 'Qeydiyyat Luhive-də açılacaq. İndidən icmaya qoşul, xəbəri ilk sən al.',
+  // Boş qalanda düymə yerinə "tezliklə" qeydi görünür
   speakerUrl: '',
   sponsorUrl: '',
 };
+
+export const TARGET = EVENT.date ? `${EVENT.date}T09:00:00+04:00` : `${EVENT.month}-01T00:00:00+04:00`;
+export const dateText = EVENT.date ? new Intl.DateTimeFormat('az', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Baku' }).format(Date.parse(TARGET)) : EVENT.monthText;
 
 export type Session = { id: string; from: string; to: string; title: string; text: string; hall: string; open?: boolean };
 
@@ -26,10 +32,10 @@ export const PROGRAM: Session[] = [
   { id: 'open', from: '10:00', to: '10:20', title: 'Açılış', text: 'Təşkilatçılar və qonaqlar', hall: 'Əsas zal' },
   { id: 'key', from: '10:20', to: '11:00', title: 'Əsas çıxış', text: 'Bulud və süni intellekt tələbəyə nə verir', hall: 'Əsas zal', open: true },
   { id: 'cloud', from: '11:10', to: '12:30', title: 'AWS-də ilk layihə', text: 'Hesab açmaqdan işləyən sayta qədər', hall: 'Əsas zal', open: true },
-  { id: 'ws1', from: '11:10', to: '12:30', title: 'Workshop: Amazon Bedrock', text: 'Öz sənədlərinə cavab verən köməkçi qururuq. 1-ci qrup', hall: 'Workshop' },
+  { id: 'ws1', from: '11:10', to: '12:30', title: 'Workshop: Amazon Bedrock', text: 'Öz sənədlərinə cavab verən köməkçi qururuq. Birinci qrup', hall: 'Workshop' },
   { id: 'lunch', from: '12:30', to: '13:30', title: 'Nahar', text: 'Stendlər və tanışlıq', hall: 'Foye' },
   { id: 'sls', from: '13:30', to: '14:50', title: 'Serverless və CI/CD', text: 'Koddan canlı məhsula qədər', hall: 'Əsas zal', open: true },
-  { id: 'ws2', from: '13:30', to: '14:50', title: 'Workshop: Amazon Bedrock', text: 'Səhərki sessiyanın təkrarı. 2-ci qrup', hall: 'Workshop' },
+  { id: 'ws2', from: '13:30', to: '14:50', title: 'Workshop: Amazon Bedrock', text: 'Səhərki sessiyanın təkrarı. İkinci qrup', hall: 'Workshop' },
   { id: 'light', from: '15:00', to: '15:50', title: 'Qısa çıxışlar', text: 'Tələbə layihələri, hər birinə 7 dəqiqə', hall: 'Əsas zal', open: true },
   { id: 'panel', from: '16:00', to: '17:00', title: 'Panel: ilk işə gedən yol', text: 'Şirkətlər və məzunlar sualları cavablandırır', hall: 'Əsas zal' },
   { id: 'end', from: '17:00', to: '17:30', title: 'Bağlanış', text: 'Yekun və sərbəst tanışlıq', hall: 'Əsas zal' },
@@ -42,4 +48,4 @@ export const TOPICS = [
   { name: 'Karyera və startap', text: 'İlk iş, təcrübə və ideyanı məhsula çevirmək haqqında açıq söhbət.', learn: ['Layihəni düzgün göstərmək', 'Sertifikat seçmək', 'İlk istifadəçini tapmaq'], flow: ['Layihə', 'Portfolio', 'Təcrübə', 'İş'] },
 ];
 
-export const at = (hm: string) => Date.parse(`${EVENT.start.slice(0, 10)}T${hm}:00+04:00`);
+export const at = (hm: string) => Date.parse(`${EVENT.date || '2027-04-01'}T${hm}:00+04:00`);

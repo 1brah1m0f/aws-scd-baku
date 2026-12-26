@@ -1,33 +1,27 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { left } from './Countdown';
 import { EVENT } from '@/lib/event';
 
-const LINKS = [['movzular', 'Mövzular'], ['proqram', 'Proqram'], ['spikerler', 'Spikerlər'], ['kart', 'Kart'], ['sponsorlar', 'Sponsorlar']];
+const LINKS = [['proqram', 'Proqram'], ['spikerler', 'Spikerlər'], ['test', 'Test'], ['sponsorlar', 'Sponsorlar'], ['mekan', 'Məkan'], ['suallar', 'Suallar']];
 
 export default function Header() {
-  const [t, setT] = useState(''), [past, setPast] = useState(false), [act, setAct] = useState('');
+  const [open, setOpen] = useState(false), [act, setAct] = useState('');
   useEffect(() => {
-    const tick = () => {
-      const v = left(), now = Date.now();
-      setT(now < Date.parse(EVENT.start) ? `${v[0]} gün ${v[1]}:${v[2]}:${v[3]}` : now < Date.parse(EVENT.end) ? 'İndi gedir' : 'Tədbir bitdi');
-    };
-    tick();
-    const id = setInterval(tick, 1000);
     const scroll = () => {
-      setPast(scrollY > innerHeight * 0.6);
-      const on = LINKS.filter(([h]) => (document.getElementById(h)?.getBoundingClientRect().top ?? 1e9) < innerHeight * 0.4);
-      setAct(on.length ? on[on.length - 1][0] : '');
+      const y = innerHeight * 0.4, on = LINKS.find(([h]) => { const r = document.getElementById(h)?.getBoundingClientRect(); return r && r.top < y && r.bottom > y; });
+      setAct(on ? on[0] : '');
     };
-    scroll();
-    addEventListener('scroll', scroll, { passive: true });
-    return () => { clearInterval(id); removeEventListener('scroll', scroll); };
+    scroll(); addEventListener('scroll', scroll, { passive: true });
+    return () => removeEventListener('scroll', scroll);
   }, []);
   return (
     <nav className="nav" aria-label="Əsas menyu">
-      <a className="brand" href="#top">{EVENT.short}</a>
-      <div className="links">{LINKS.map(([h, n]) => <a key={h} href={`#${h}`} aria-current={act === h ? 'true' : undefined}>{n}</a>)}</div>
-      <span className={past ? 'mini on' : 'mini'} aria-hidden={!past}>{t}</span>
+      <a className="brand" href="/#top">{EVENT.short}</a>
+      <button className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Bağla' : 'Menyu'}</button>
+      <div className={open ? 'links open' : 'links'} id="menu" onClick={() => setOpen(false)}>
+        {LINKS.map(([h, n]) => <a key={h} href={`/#${h}`} aria-current={act === h ? 'true' : undefined}>{n}</a>)}
+        <a className="btn hot" href={EVENT.registerUrl} target="_blank" rel="noopener">Qoşul</a>
+      </div>
     </nav>
   );
 }

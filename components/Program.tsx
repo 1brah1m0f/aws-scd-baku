@@ -7,12 +7,12 @@ const HALLS = ['Hamısı', 'Əsas zal', 'Workshop'], KEY = 'scd-plan';
 const ics = (list: Session[]) => {
   const z = (t: number) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), esc = (s: string) => s.replace(/[\\;,]/g, '\\$&');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AWS SCD Baku//AZ',
-    ...list.flatMap((s) => ['BEGIN:VEVENT', `UID:${s.id}@aws-scd-baku`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(at(s.from))}`, `DTEND:${z(at(s.to))}`, `SUMMARY:${esc(s.title)}`, `LOCATION:${esc(s.hall)}`, `DESCRIPTION:${esc(EVENT.name + '. ' + s.text)}`, 'END:VEVENT']),
+    ...list.flatMap((s) => ['BEGIN:VEVENT', `UID:${s.id}@aws-scd-baku`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(at(s.from))}`, `DTEND:${z(at(s.to))}`, `SUMMARY:${esc(s.title)}`, `LOCATION:${esc(s.hall)}`, `DESCRIPTION:${esc(EVENT.fullName + '. ' + s.text)}`, 'END:VEVENT']),
     'END:VCALENDAR'].join('\r\n');
 };
 
 export default function Program() {
-  const [hall, setHall] = useState(HALLS[0]), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0);
+  const [hall, setHall] = useState(HALLS[0]), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false);
   useEffect(() => {
     try { const p = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(p)) setPlan(p); } catch {}
     setNow(Date.now());
@@ -26,6 +26,9 @@ export default function Program() {
     const next = plan.includes(s.id) ? plan.filter((i) => i !== s.id) : [...plan.filter((i) => !clash.includes(i)), s.id];
     setPlan(next);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText([`${EVENT.fullName}, ${EVENT.monthText}`, ...mine.map((s) => `${s.from} ${s.title}, ${s.hall}`), EVENT.url].join('\n')); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
   };
   const save = () => {
     const u = URL.createObjectURL(new Blob([ics(mine)], { type: 'text/calendar' })), a = document.createElement('a');
@@ -45,7 +48,7 @@ export default function Program() {
             <li key={t}>
               <time>{t}</time>
               <div className="cards">{list.filter((s) => s.from === t).map((s) => {
-                const on = plan.includes(s.id), live = now >= at(s.from) && now < at(s.to);
+                const on = plan.includes(s.id), live = !!EVENT.date && now >= at(s.from) && now < at(s.to);
                 return (
                   <button key={s.id} className="sess" aria-pressed={on} onClick={() => toggle(s)}>
                     <b>{s.title}</b><span>{s.text}</span>
@@ -63,9 +66,9 @@ export default function Program() {
         {mine.length ? (
           <>
             <ul>{mine.map((s) => <li key={s.id}><time>{s.from}</time><span>{s.title}</span><button onClick={() => toggle(s)} aria-label={`${s.title} sessiyasını plandan çıxar`}>Sil</button></li>)}</ul>
-            <button className="btn" onClick={save}>Təqvimə yüklə</button>
+            {EVENT.date ? <button className="btn" onClick={save}>Təqvimə yüklə</button> : <button className="btn" onClick={copy}>{done ? 'Kopyalandı' : 'Planı kopyala'}</button>}
           </>
-        ) : <p>Sessiyaya toxun, bura düşsün. Üst-üstə düşən sessiyaları sayt özü əvəz edir. Hazır planı telefonun təqviminə yükləyə bilərsən.</p>}
+        ) : <p>Maraqlı sessiyaya toxun, bura düşsün. Eyni vaxta düşənlərdən biri qalır.</p>}
       </aside>
     </div>
   );

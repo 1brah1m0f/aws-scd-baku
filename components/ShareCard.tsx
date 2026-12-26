@@ -10,7 +10,7 @@ type Size = 'post' | 'story';
 export default function ShareCard() {
   const big = useRef<HTMLCanvasElement>(null), strip = useRef<HTMLDivElement>(null);
   const ptr = useRef({ x: 0, y: 0, f: 0, on: false });
-  const [card, setCard] = useState('portret'), [name, setName] = useState(''), [friend, setFriend] = useState('');
+  const [card, setCard] = useState('qlobus'), [name, setName] = useState(''), [friend, setFriend] = useState('');
   const [verb, setVerb] = useState(VERBS[0]), [tone, setTone] = useState<Record<string, string>>(TONE), [size, setSize] = useState<Size>('post');
   const [photo, setPhoto] = useState<{ img: ImageBitmap } | null>(null), [ready, setReady] = useState(0), [err, setErr] = useState('');
   const opt = (id: string) => ({ name, friend, verb, size, photo, theme: tone[id] });
