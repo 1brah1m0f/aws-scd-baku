@@ -57,7 +57,7 @@ export default function Speakers() {
     <>
       <ul className={s.grid}>
         {SPEAKERS.map((p) => {
-          const ses = PROGRAM.find((x) => x.id === p.session);
+          const ses = PROGRAM.find((x) => x.id === p.session), times = PROGRAM.filter((x) => x.title === ses?.title).map((x) => x.from).join(' və ');
           return (
             <li key={p.name} className={s.card}>
               <div className={s.pic}>
@@ -67,7 +67,7 @@ export default function Speakers() {
               <h3>{p.name}</h3>
               <p>{p.role}</p>
               <p className={s.topic}>{p.topic}</p>
-              {ses && <a href="#proqram">{ses.from}, {ses.hall}</a>}
+              {ses && <a href="#proqram"><b>{ses.hall}</b>, {times}</a>}
             </li>
           );
         })}

@@ -24,21 +24,29 @@ export const EVENT = {
 export const TARGET = EVENT.date ? `${EVENT.date}T09:00:00+04:00` : `${EVENT.month}-01T00:00:00+04:00`;
 export const dateText = EVENT.date ? new Intl.DateTimeFormat('az', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Baku' }).format(Date.parse(TARGET)) : EVENT.monthText;
 
-export type Session = { id: string; from: string; to: string; title: string; text: string; hall: string; open?: boolean };
+export type Session = { id: string; from: string; to: string; title: string; text: string; hall: string; open?: boolean; all?: boolean };
 
-// İlkin proqram. open: spiker yeri hələ boşdur
+// Üç yer var. Spikerin yeri sessiyasının zalından götürülür
+export const HALLS = [
+  { name: 'Əsas zal', text: 'Çıxışlar, panel və tələbə layihələri. Günün əsas hissəsi burada keçir.' },
+  { name: 'İkinci zal', text: 'Networking və istirahət. Otur, söhbət et, şirkətlərlə tanış ol, istədiyin vaxt gir-çıx.' },
+  { name: 'Workshop', text: 'Noutbuku açıb Amazon Bedrock ilə öz köməkçini qurursan.' },
+];
+
+// İlkin proqram. open: spiker yeri hələ boşdur, all: bütün gün açıqdır
 export const PROGRAM: Session[] = [
-  { id: 'reg', from: '09:00', to: '10:00', title: 'Qeydiyyat', text: 'Beyc, qəhvə, stendlər', hall: 'Foye' },
+  { id: 'net', from: '10:00', to: '17:30', title: 'Networking', text: 'Söhbət, stendlər və istirahət. İstədiyin vaxt gir-çıx.', hall: 'İkinci zal', all: true },
+  { id: 'reg', from: '09:00', to: '10:00', title: 'Qeydiyyat', text: 'Beyc, qəhvə, tanışlıq', hall: 'İkinci zal' },
   { id: 'open', from: '10:00', to: '10:20', title: 'Açılış', text: 'Təşkilatçılar və qonaqlar', hall: 'Əsas zal' },
   { id: 'key', from: '10:20', to: '11:00', title: 'Əsas çıxış', text: 'Bulud və süni intellekt tələbəyə nə verir', hall: 'Əsas zal', open: true },
   { id: 'cloud', from: '11:10', to: '12:30', title: 'AWS-də ilk layihə', text: 'Hesab açmaqdan işləyən sayta qədər', hall: 'Əsas zal', open: true },
   { id: 'ws1', from: '11:10', to: '12:30', title: 'Workshop: Amazon Bedrock', text: 'Öz sənədlərinə cavab verən köməkçi qururuq. Birinci qrup', hall: 'Workshop' },
-  { id: 'lunch', from: '12:30', to: '13:30', title: 'Nahar', text: 'Stendlər və tanışlıq', hall: 'Foye' },
+  { id: 'lunch', from: '12:30', to: '13:30', title: 'Nahar', text: 'Stendlər və sərbəst söhbət', hall: 'İkinci zal' },
   { id: 'sls', from: '13:30', to: '14:50', title: 'Serverless və CI/CD', text: 'Koddan canlı məhsula qədər', hall: 'Əsas zal', open: true },
   { id: 'ws2', from: '13:30', to: '14:50', title: 'Workshop: Amazon Bedrock', text: 'Səhərki sessiyanın təkrarı. İkinci qrup', hall: 'Workshop' },
   { id: 'light', from: '15:00', to: '15:50', title: 'Qısa çıxışlar', text: 'Tələbə layihələri, hər birinə 7 dəqiqə', hall: 'Əsas zal', open: true },
   { id: 'panel', from: '16:00', to: '17:00', title: 'Panel: ilk işə gedən yol', text: 'Şirkətlər və məzunlar sualları cavablandırır', hall: 'Əsas zal' },
-  { id: 'end', from: '17:00', to: '17:30', title: 'Bağlanış', text: 'Yekun və sərbəst tanışlıq', hall: 'Əsas zal' },
+  { id: 'end', from: '17:00', to: '17:30', title: 'Bağlanış', text: 'Yekun, sonra ikinci zalda söhbət', hall: 'Əsas zal' },
 ];
 
 export const TOPICS = [

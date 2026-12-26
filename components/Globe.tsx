@@ -12,7 +12,7 @@ export default function Globe() {
 
     const draw = (now: number) => {
       c.clearRect(0, 0, S, S);
-      const spots = drawGlobe(c, { cx: S / 2, cy: S / 2, R: S * 0.39, lon, lat, t: now / 1000, ink: '#ffffff', hot: '#ff6a1f', core: '#ffffff', ball: ['#34373d', '#191b1e'], ptr, active }) as [number, number, number][];
+      const spots = drawGlobe(c, { cx: S / 2, cy: S / 2, R: S * 0.39, lon, lat, t: now / 1000, ink: '#ffffff', hot: '#fb8a1c', core: '#ffffff', ball: ['#34373d', '#191b1e'], ptr, active }) as [number, number, number][];
       let best = -2, dist = 26;
       if (ptr.on && !drag) for (const [i, x, y] of spots) { const d = Math.hypot(x - ptr.x, y - ptr.y) - (i < 0 ? 6 : 0); if (d < dist) { dist = d; best = i; } }
       active = best;

@@ -7,25 +7,19 @@ import Speakers from '@/components/Speakers';
 import Quiz from '@/components/Quiz';
 import ShareCard from '@/components/ShareCard';
 import Logos from '@/components/Logos';
-import { EVENT, TOPICS, dateText } from '@/lib/event';
+import { EVENT, HALLS, TOPICS, dateText } from '@/lib/event';
 
 const Link = ({ url, text, soon }: { url: string; text: string; soon: string }) =>
   url ? <a className="btn hot" href={url} target="_blank" rel="noopener">{text}</a> : <span className="soon">{soon}</span>;
 
-const STATS = [['200–250', 'tələbə'], [String(TOPICS.length), 'mövzu'], ['2', 'paralel zal'], ['1', 'gün']];
-const EXPECT = [
-  ['Çıxışlar', 'AWS ilə işləyən mühəndislər real işdən danışır.'],
-  ['Workshop', 'Noutbuku açıb Bedrock ilə öz köməkçini qurursan.'],
-  ['Tələbə layihələri', 'Tələbələr qurduqlarını səhnədə 7 dəqiqəyə göstərir.'],
-  ['Tanışlıq', 'Şirkətlər, məzunlar və başqa universitetlərin tələbələri ilə söhbət.'],
-];
+const STATS = [['200–250', 'tələbə'], [String(TOPICS.length), 'mövzu'], [String(HALLS.length), 'zal'], ['1', 'gün']];
 const PAST = [
   ['cyberai', 'Noyabr 2026', 'CyberAI Hackathon', 'Finalda 10 komanda, 6000 AZN mükafat.', 'CyberAI Hackathon iştirakçıları sertifikatlarla səhnədə'],
   ['gamejam', 'May 2026', 'GameDev Bootcamp', '6 həftə təlim, üç günlük yarış, 16 000 dollar mükafat fondu.', 'GameDev Bootcamp qalibləri çeklərlə səhnədə'],
   ['fireland', 'Noyabr 2025', 'FireLand Hackathon', '20 komanda, 80-dən çox tələbə, iki gün.', 'FireLand Hackathon iştirakçıları noutbuk arxasında'],
 ];
 const OFFER = [
-  ['Stend', 'Fasilələrdə tələbələrlə birbaşa söhbət'],
+  ['Stend', 'İkinci zalda bütün gün tələbələrlə birbaşa söhbət'],
   ['Workshop', 'Öz texnologiyanız üzrə praktiki sessiya'],
   ['Səhnə', 'Açılışda təqdimat, paneldə iştirak'],
   ['Görünürlük', 'Loqo saytda, səhnədə, beyclərdə və postlarda'],
@@ -45,8 +39,11 @@ export default function Page() {
         <header className="hero">
           <div className="copy">
             <h1><span>AWS Student </span><span>Community Day</span></h1>
-            <p className="when">{dateText}</p>
-            <p className="where">{EVENT.host}</p>
+            <ul className="facts">
+              <li><svg viewBox="0 0 24 24" aria-hidden><rect x="2.5" y="4.5" width="19" height="17" rx="3" /><path d="M2.5 10h19M7.5 2v5M16.5 2v5M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.7h.01M12 17.7h.01" /></svg>{dateText}</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden><path d="M12 22.5C9 18 4.5 14.5 4.5 9.3a7.5 7.5 0 0 1 15 0C19.5 14.5 15 18 12 22.5z" /><circle cx="12" cy="9.3" r="2.7" /></svg>{EVENT.host}</li>
+            </ul>
+            <img className="city" src="/baki.svg" width={901} height={290} alt="Bakı: İsmailiyyə sarayı, Qız qalası, Alov qüllələri və Heydər Əliyev Mərkəzi" />
             <div className="act">
               <Link url={EVENT.registerUrl} text={EVENT.registerText} soon="Qeydiyyat tezliklə açılır" />
               <a className="btn ghost" href="#proqram">Proqrama bax</a>
@@ -64,7 +61,7 @@ export default function Page() {
         <section className="band">
           <p className="big">Tələbələrin tələbələr üçün qurduğu bir günlük bulud konfransı.</p>
           <dl className="stats">{STATS.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
-          <div className="four">{EXPECT.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
+          <div className="three">{HALLS.map((h) => <div key={h.name}><h3>{h.name}</h3><p>{h.text}</p></div>)}</div>
         </section>
 
         <section className="band grey" id="movzular"><h2>Mövzular</h2><Topics /></section>
@@ -103,7 +100,7 @@ export default function Page() {
           <div>
             <h2>Məkan</h2>
             <p className="lead">{EVENT.host}<br />{EVENT.address}</p>
-            <p>Zal dəqiqləşəndə burada yazılacaq.</p>
+            <p>Zalların yeri tədbirə yaxın burada yazılacaq.</p>
             <a className="btn" href={EVENT.mapUrl} target="_blank" rel="noopener">Yolu göstər</a>
           </div>
           <iframe src={EVENT.mapEmbed} title={`Xəritə: ${EVENT.host}`} loading="lazy" />

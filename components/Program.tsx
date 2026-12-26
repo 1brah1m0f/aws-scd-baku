@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { EVENT, PROGRAM, Session, at } from '@/lib/event';
+import { EVENT, HALLS, PROGRAM, Session, at } from '@/lib/event';
 
-const HALLS = ['Hamısı', 'Əsas zal', 'Workshop'], KEY = 'scd-plan';
+const ALL = 'Hamısı', KEY = 'scd-plan';
 
 const ics = (list: Session[]) => {
   const z = (t: number) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), esc = (s: string) => s.replace(/[\\;,]/g, '\\$&');
@@ -12,7 +12,7 @@ const ics = (list: Session[]) => {
 };
 
 export default function Program() {
-  const [hall, setHall] = useState(HALLS[0]), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false);
+  const [hall, setHall] = useState(ALL), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false);
   useEffect(() => {
     try { const p = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(p)) setPlan(p); } catch {}
     setNow(Date.now());
@@ -21,8 +21,8 @@ export default function Program() {
   }, []);
 
   const toggle = (s: Session) => {
-    // eyni vaxtda gedən iki sessiyadan yalnız biri planda qalır
-    const clash = PROGRAM.filter((o) => o.id !== s.id && at(o.from) < at(s.to) && at(s.from) < at(o.to)).map((o) => o.id);
+    // eyni vaxtda gedən iki sessiyadan yalnız biri planda qalır, bütün gün açıq olan heç nəyə mane olmur
+    const clash = s.all ? [] : PROGRAM.filter((o) => o.id !== s.id && !o.all && at(o.from) < at(s.to) && at(s.from) < at(o.to)).map((o) => o.id);
     const next = plan.includes(s.id) ? plan.filter((i) => i !== s.id) : [...plan.filter((i) => !clash.includes(i)), s.id];
     setPlan(next);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
@@ -36,26 +36,29 @@ export default function Program() {
   };
 
   const mine = PROGRAM.filter((s) => plan.includes(s.id));
-  const list = PROGRAM.filter((s) => hall === HALLS[0] || s.hall === hall || s.hall === 'Foye');
+  const shown = PROGRAM.filter((s) => hall === ALL || s.hall === hall), list = shown.filter((s) => !s.all), day = shown.filter((s) => s.all);
   const times = [...new Set(list.map((s) => s.from))];
+
+  const card = (s: Session) => {
+    const on = plan.includes(s.id), live = !!EVENT.date && now >= at(s.from) && now < at(s.to);
+    return (
+      <button key={s.id} className="sess" aria-pressed={on} onClick={() => toggle(s)}>
+        <b>{s.title}</b><span>{s.text}</span>
+        <small>{s.hall}, {s.all ? 'bütün gün' : `${s.to}-dək`}{live && <em>indi gedir</em>}</small><i aria-hidden />
+      </button>
+    );
+  };
 
   return (
     <div className="prog">
       <div>
-        <div className="seg" role="group" aria-label="Zal üzrə seç">{HALLS.map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
+        <div className="seg" role="group" aria-label="Zal üzrə seç">{[ALL, ...HALLS.map((h) => h.name)].map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
+        {day.length > 0 && <div className="allday">{day.map(card)}</div>}
         <ol className="slots">
           {times.map((t) => (
             <li key={t}>
               <time>{t}</time>
-              <div className="cards">{list.filter((s) => s.from === t).map((s) => {
-                const on = plan.includes(s.id), live = !!EVENT.date && now >= at(s.from) && now < at(s.to);
-                return (
-                  <button key={s.id} className="sess" aria-pressed={on} onClick={() => toggle(s)}>
-                    <b>{s.title}</b><span>{s.text}</span>
-                    <small>{s.hall}, {s.to}-dək{live && <em>indi gedir</em>}</small><i aria-hidden />
-                  </button>
-                );
-              })}</div>
+              <div className="cards">{list.filter((s) => s.from === t).map(card)}</div>
             </li>
           ))}
         </ol>
