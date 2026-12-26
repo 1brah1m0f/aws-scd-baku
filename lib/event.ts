@@ -10,7 +10,7 @@ export const EVENT = {
   host: 'Odlar Yurdu Universiteti',
   address: 'Koroğlu Rəhimov küçəsi 13, Bakı',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Odlar+Yurdu+Universiteti+Bak%C4%B1',
-  mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=49.8500%2C40.3932%2C49.8660%2C40.4022&layer=mapnik&marker=40.39774%2C49.85803',
+  mapEmbed: 'https://www.google.com/maps?q=Odlar+Yurdu+Universiteti+Bak%C4%B1&hl=az&z=16&output=embed',
   url: 'https://aws-scd-baku.vercel.app',
   luhive: 'https://oyu.luhive.com',
   // Luhive-də tədbirin öz səhifəsi açılanda linki və düymə yazısını dəyiş
