@@ -4,7 +4,6 @@ import Countdown from './Countdown';
 import Topics from './Topics';
 import Program from './Program';
 import Speakers from './Speakers';
-import Quiz from './Quiz';
 import ShareCard from './ShareCard';
 import Sponsors from './Sponsors';
 import Logos from './Logos';
@@ -53,11 +52,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <Speakers lang={lang} />
         </section>
 
-        <section className="band orange" id="test">
-          <div className="split"><div><h2>{t.quiz.title}</h2><p className="lead">{t.quiz.lead}</p></div><Quiz lang={lang} /></div>
-        </section>
-
-        <section className="band grey" id="kart"><ShareCard lang={lang} /></section>
+        <section className="band" id="kart"><ShareCard lang={lang} /></section>
         <section className="band dark" id="sponsorlar"><Sponsors lang={lang} /></section>
 
         <section className="venue" id="mekan">

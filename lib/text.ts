@@ -4,7 +4,7 @@ import { EVENT, Lang, TARGET } from './event';
 const az = {
   month: 'Aprel 2027', mon: 'Aprel', host: 'Odlar Yurdu Universiteti', address: 'Koroğlu Rəhimov küçəsi 13, Bakı', register: 'Luhive-də qoşul',
   desc: 'Tələbələrin özlərinin təşkil etdiyi AWS günü: cloud, süni intellekt, DevOps və karyera.',
-  nav: { label: 'Əsas menyu', links: { proqram: 'Proqram', spikerler: 'Spikerlər', test: 'Test', sponsorlar: 'Sponsorlar', mekan: 'Məkan', suallar: 'Suallar' }, join: 'Qoşul', open: 'Menyu', close: 'Bağla' },
+  nav: { label: 'Əsas menyu', links: { proqram: 'Proqram', spikerler: 'Spikerlər', sponsorlar: 'Sponsorlar', mekan: 'Məkan', suallar: 'Suallar' }, join: 'Qoşul', open: 'Menyu', close: 'Bağla' },
   hero: { see: 'Proqrama bax', soon: 'Qeydiyyatı tezliklə açırıq', city: 'Bakı: İsmailiyyə sarayı, Qız qalası, Alov qüllələri və Heydər Əliyev Mərkəzi', globe: 'Qlobus: Bakıdan dünyadakı AWS regionlarına gedən xətlər', here: 'Bakı, biz buradayıq' },
   cities: {} as Record<string, string>,
   count: { month: 'Aprelə qalıb', day: 'Tədbirə qalıb', units: ['gün', 'saat', 'dəqiqə', 'saniyə'], label: 'Geri sayım' },
@@ -48,18 +48,6 @@ const az = {
     phone: 'Açılan siyahıda Instagramı seç.', desk: 'Şəkil kompüterinə düşəcək. Telefondan girsən, birbaşa Instagrama ata bilərsən.', day: 'Bütün gün', until: (h: string) => `${h}-dək`, note: 'Saatlar hələ dəyişə bilər',
   },
   spk: { title: 'Spikerlər', sample: 'Nümunə', and: ' və ', note: 'Üstündə Nümunə yazılanlar hələ real spiker deyil. Kiminlə razılaşsaq, burada yazacağıq.' },
-  quiz: {
-    title: 'AWS-i nə qədər bilirsən?', lead: '5 sualdır, bir dəqiqən gedəcək.', yes: 'Düz tapdın.', no: 'Yox, düz deyil.', next: 'Növbəti sual', end: 'Nəticəyə bax', again: 'Bir də yoxla', share: 'Nəticəni paylaş', copied: 'Kopyalandı',
-    score: (n: number, all: number) => `${all}-dən ${n} yığdın`, post: (n: number, all: number) => `AWS testində ${all}-dən ${n} yığdım. Sən neçə yığarsan?`,
-    top: 'Hamısını tapdın. Workshopa gəl, sənə maraqlı olacaq.', mid: 'Pis deyil. Qalanını apreldə öyrənərsən.', low: 'Narahat olma, hamı sıfırdan başlayır. Gəl, birlikdə öyrənək.',
-    list: [
-      { q: 'Amazon S3 nə üçündür?', a: ['Fayl saxlamaq', 'E-poçt göndərmək', 'Domen almaq'], ok: 0, why: 'Şəkil, video, backup, nə istəsən ora atırsan. Sadə saytı da orada saxlamaq olur.' },
-      { q: 'Lambda-da kod işlətmək üçün nə edirsən?', a: ['Server alıram', 'Sadəcə funksiyanı yükləyirəm', 'Virtual maşın qururam'], ok: 1, why: 'Serverlə AWS özü məşğul olur, sən yalnız funksiyanı yazırsan.' },
-      { q: 'IAM nəyə baxır?', a: ['Saytın sürətinə', 'Hesabın valyutasına', 'Kimin nəyə icazəsi olduğuna'], ok: 2, why: 'Hesaba kim girə bilər, nəyə toxuna bilər, hamısı IAM-dədir. Hesab açan kimi ora bax.' },
-      { q: 'EC2 nədir?', a: ['Cloud-da virtual server', 'Hazır mobil tətbiq', 'Reklam paneli'], ok: 0, why: 'Lazım olanda server açırsan, lazım olmayanda söndürürsən.' },
-      { q: 'Amazon Bedrock ilə nə etmək olur?', a: ['Oyun serveri qurmaq', 'Hazır AI modellərini öz koduna qoşmaq', 'Kabel çəkmək'], ok: 1, why: 'Bir neçə şirkətin modelini eyni API ilə işlədirsən. Workshopda elə bununla işləyəcəyik.' },
-    ],
-  },
   card: {
     title: 'Gəldiyini hamı bilsin', lead: 'Adını yaz, dizayn seç, istəsən şəklini də qoy. Sonra post və ya story kimi paylaş.', name: 'Adın, soyadın', nameEx: 'Məsələn, Aysel Quliyeva', friend: 'Kimi çağırırsan?', friendEx: 'Dostunun adı',
     photo: 'Şəklini əlavə et', photo2: 'Şəkli dəyiş', bad: 'Bu şəkil açılmadı. JPG və ya PNG seç.', verb: 'Yazı', color: 'Rəng', size: 'Ölçü', go: 'Yüklə və paylaş', note: 'Bu kart qeydiyyat deyil. Adını və şəklini heç yerə göndərmirik, səndə qalır.', alt: 'Paylaşım kartı', pick: 'Dizayn seç',
@@ -100,7 +88,7 @@ const az = {
 const en: typeof az = {
   month: 'April 2027', mon: 'April', host: 'Odlar Yurdu University', address: '13 Koroglu Rahimov Street, Baku', register: 'Join on Luhive',
   desc: 'An AWS day run by students: cloud, AI, DevOps and careers.',
-  nav: { label: 'Main menu', links: { proqram: 'Schedule', spikerler: 'Speakers', test: 'Quiz', sponsorlar: 'Sponsors', mekan: 'Venue', suallar: 'FAQ' }, join: 'Join', open: 'Menu', close: 'Close' },
+  nav: { label: 'Main menu', links: { proqram: 'Schedule', spikerler: 'Speakers', sponsorlar: 'Sponsors', mekan: 'Venue', suallar: 'FAQ' }, join: 'Join', open: 'Menu', close: 'Close' },
   hero: { see: 'See the schedule', soon: 'Registration opens soon', city: 'Baku: Ismailiyya Palace, Maiden Tower, Flame Towers and Heydar Aliyev Center', globe: 'Globe with lines from Baku to AWS regions around the world', here: 'Baku, we are here' },
   cities: { 'eu-north-1': 'Stockholm', 'me-south-1': 'Bahrain', 'ap-south-1': 'Mumbai', 'il-central-1': 'Tel Aviv', 'eu-west-1': 'Ireland', 'af-south-1': 'Cape Town', 'ap-southeast-1': 'Singapore', 'me-central-1': 'UAE', 'ap-south-2': 'Hyderabad', 'eu-south-2': 'Spain', 'ap-southeast-5': 'Malaysia', 'eu-central-2': 'Zurich', 'ap-northeast-1': 'Tokyo', 'ap-northeast-2': 'Seoul', 'ap-east-1': 'Hong Kong', 'ap-east-2': 'Taipei', 'ap-southeast-3': 'Jakarta', 'ap-southeast-7': 'Thailand', 'ap-southeast-2': 'Sydney', 'ap-southeast-4': 'Melbourne', 'ap-southeast-6': 'New Zealand', 'us-east-1': 'N. Virginia', 'us-east-2': 'Ohio', 'us-west-1': 'N. California', 'us-west-2': 'Oregon', 'ca-central-1': 'Canada', 'ca-west-1': 'Calgary', 'mx-central-1': 'Mexico', 'sa-east-1': 'São Paulo' },
   count: { month: 'Until April', day: 'Until the event', units: ['days', 'hours', 'minutes', 'seconds'], label: 'Countdown' },
@@ -144,18 +132,6 @@ const en: typeof az = {
     phone: 'Pick Instagram from the list that opens.', desk: 'The image downloads to your computer. On your phone you can send it straight to Instagram.', day: 'All day', until: (h) => `until ${h}`, note: 'Times may still change',
   },
   spk: { title: 'Speakers', sample: 'Sample', and: ' and ', note: 'Cards marked Sample are not real speakers yet. We will add people here as they confirm.' },
-  quiz: {
-    title: 'How well do you know AWS?', lead: '5 questions, about a minute.', yes: 'That’s right.', no: 'Not quite.', next: 'Next question', end: 'See my result', again: 'Try again', share: 'Share my result', copied: 'Copied',
-    score: (n, all) => `You got ${n} out of ${all}`, post: (n, all) => `I got ${n} out of ${all} on the AWS quiz. How many can you get?`,
-    top: 'All correct. Come to the workshop, you will like it.', mid: 'Not bad. You can learn the rest in April.', low: 'Don’t worry, everyone starts from zero. Come and learn with us.',
-    list: [
-      { q: 'What is Amazon S3 for?', a: ['Storing files', 'Sending email', 'Buying a domain'], ok: 0, why: 'Photos, videos, backups, you can put anything there. It can host a simple site too.' },
-      { q: 'How do you run code on Lambda?', a: ['I buy a server', 'I just upload the function', 'I set up a virtual machine'], ok: 1, why: 'AWS takes care of the server. You only write the function.' },
-      { q: 'What does IAM look after?', a: ['How fast the site is', 'The account currency', 'Who is allowed to do what'], ok: 2, why: 'Who can get into the account and what they can touch is all in IAM. Look there as soon as you open an account.' },
-      { q: 'What is EC2?', a: ['A virtual server in the cloud', 'A ready-made mobile app', 'An ad dashboard'], ok: 0, why: 'You start a server when you need it and switch it off when you don’t.' },
-      { q: 'What can you do with Amazon Bedrock?', a: ['Host a game server', 'Connect ready AI models to your code', 'Lay cables'], ok: 1, why: 'You use models from several companies through one API. This is what we use in the workshop.' },
-    ],
-  },
   card: {
     title: 'Tell people you’re coming', lead: 'Type your name, pick a design and add your photo if you like. Then share it as a post or a story.', name: 'Your name', nameEx: 'For example, Aysel Guliyeva', friend: 'Who are you inviting?', friendEx: 'Your friend’s name',
     photo: 'Add your photo', photo2: 'Change photo', bad: 'That image did not open. Pick a JPG or PNG.', verb: 'Text', color: 'Colour', size: 'Size', go: 'Download and share', note: 'This card is not a registration. We don’t send your name or photo anywhere, they stay with you.', alt: 'Share card', pick: 'Choose a design',
