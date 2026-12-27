@@ -47,7 +47,7 @@ const az = {
     close: 'Bağla', which: 'Hansını paylaşırsan?', full: 'Bütün proqram', size: 'Ölçü', share: 'Paylaş', save: 'Şəkli yüklə', alt: 'Proqram şəkli', fail: 'Şəkil alınmadı. İnternetinə bax, buranı bağlayıb bir də aç.',
     phone: 'Açılan siyahıda Instagramı seç.', desk: 'Şəkil kompüterinə düşəcək. Telefondan girsən, birbaşa Instagrama ata bilərsən.', day: 'Bütün gün', until: (h: string) => `${h}-dək`, note: 'Saatlar hələ dəyişə bilər',
   },
-  spk: { title: 'Spikerlər', sample: 'Nümunə', and: ' və ', note: 'Üstündə Nümunə yazılanlar hələ real spiker deyil. Kiminlə razılaşsaq, burada yazacağıq.', cta: 'Sən də danışmaq istəyirsən?', text: 'AWS ilə nəsə düzəltmisənsə, gəl danış. İlk dəfə səhnəyə çıxacaqsansa, narahat olma, hazırlaşmağa kömək edəcəyik.', apply: 'Müraciət et', soon: 'Müraciəti tezliklə açırıq' },
+  spk: { title: 'Spikerlər', sample: 'Nümunə', and: ' və ', note: 'Üstündə Nümunə yazılanlar hələ real spiker deyil. Kiminlə razılaşsaq, burada yazacağıq.' },
   quiz: {
     title: 'AWS-i nə qədər bilirsən?', lead: '5 sualdır, bir dəqiqən gedəcək.', yes: 'Düz tapdın.', no: 'Yox, düz deyil.', next: 'Növbəti sual', end: 'Nəticəyə bax', again: 'Bir də yoxla', share: 'Nəticəni paylaş', copied: 'Kopyalandı',
     score: (n: number, all: number) => `${all}-dən ${n} yığdın`, post: (n: number, all: number) => `AWS testində ${all}-dən ${n} yığdım. Sən neçə yığarsan?`,
@@ -143,7 +143,7 @@ const en: typeof az = {
     close: 'Close', which: 'What are you sharing?', full: 'Full schedule', size: 'Size', share: 'Share', save: 'Download image', alt: 'Schedule image', fail: 'The image did not load. Check your internet, then close this and open it again.',
     phone: 'Pick Instagram from the list that opens.', desk: 'The image downloads to your computer. On your phone you can send it straight to Instagram.', day: 'All day', until: (h) => `until ${h}`, note: 'Times may still change',
   },
-  spk: { title: 'Speakers', sample: 'Sample', and: ' and ', note: 'Cards marked Sample are not real speakers yet. We will add people here as they confirm.', cta: 'Want to speak too?', text: 'If you have built something with AWS, come and talk about it. If it is your first time on stage, don’t worry, we will help you prepare.', apply: 'Apply', soon: 'Applications open soon' },
+  spk: { title: 'Speakers', sample: 'Sample', and: ' and ', note: 'Cards marked Sample are not real speakers yet. We will add people here as they confirm.' },
   quiz: {
     title: 'How well do you know AWS?', lead: '5 questions, about a minute.', yes: 'That’s right.', no: 'Not quite.', next: 'Next question', end: 'See my result', again: 'Try again', share: 'Share my result', copied: 'Copied',
     score: (n, all) => `You got ${n} out of ${all}`, post: (n, all) => `I got ${n} out of ${all} on the AWS quiz. How many can you get?`,

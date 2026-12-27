@@ -14,7 +14,6 @@ export const EVENT = {
   // Luhive-də tədbirin öz səhifəsi açılanda bu linki dəyiş
   registerUrl: 'https://oyu.luhive.com',
   // Boş qalanda düymə yerinə "tezliklə" qeydi görünür
-  speakerUrl: '',
   sponsorUrl: '',
 };
 export const TARGET = EVENT.date ? `${EVENT.date}T09:00:00+04:00` : `${EVENT.month}-01T00:00:00+04:00`;

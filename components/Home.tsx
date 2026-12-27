@@ -15,7 +15,7 @@ export const Go = ({ url, text, soon }: { url: string; text: string; soon: strin
   url ? <a className="btn hot" href={url} target="_blank" rel="noopener">{text}</a> : <span className="soon">{soon}</span>;
 
 export default function Home({ lang }: { lang: Lang }) {
-  const t = T[lang], nums = ['200–250', String(t.topics.list.length), String(HALLS.length), '1'], join = <Go url={EVENT.registerUrl} text={t.register} soon={t.hero.soon} />;
+  const t = T[lang], nums = ['200+', String(t.topics.list.length), String(HALLS.length), '1'], join = <Go url={EVENT.registerUrl} text={t.register} soon={t.hero.soon} />;
   return (
     <>
       <Header lang={lang} />
@@ -51,10 +51,6 @@ export default function Home({ lang }: { lang: Lang }) {
         <section className="band grey" id="spikerler">
           <h2>{t.spk.title}</h2>
           <Speakers lang={lang} />
-          <div className="strip">
-            <div><h3>{t.spk.cta}</h3><p>{t.spk.text}</p></div>
-            <Go url={EVENT.speakerUrl} text={t.spk.apply} soon={t.spk.soon} />
-          </div>
         </section>
 
         <section className="band orange" id="test">
