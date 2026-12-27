@@ -15,10 +15,16 @@ const FILES = [
   ['logo/inkubasiya.webp', REPO + 'logo.webp', (s) => s],
   ['logo/luhive.webp', REPO + 'luhive-logo.webp', (s) => s.linear(1.06, 0)], // fonunu tam ağ edir
 ];
-const load = async (url) => {
-  const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return Buffer.from(await r.arrayBuffer());
+const load = async (url, left = 4) => {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return Buffer.from(await r.arrayBuffer());
+  } catch (e) {
+    if (!left || /: 4\d\d$/.test(e.message)) throw e; // server müvəqqəti cavab vermirsə, bir az gözləyib təkrar yoxlayır
+    await new Promise((ok) => setTimeout(ok, 3000));
+    return load(url, left - 1);
+  }
 };
 for (const [name, url, fn, url2, fn2] of FILES) {
   const out = `public/${name}`;
