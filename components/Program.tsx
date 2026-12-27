@@ -34,7 +34,7 @@ export default function Program({ lang }: { lang: Lang }) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText([`${EVENT.fullName}, ${dateText(lang)}`, ...mine.map((s) => `${s.from} ${title(s)}, ${place(s)}`), EVENT.url + (lang === 'az' ? '' : '/en')].join('\n')); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
+    try { await navigator.clipboard.writeText([`${EVENT.fullName}, ${dateText(lang)}`, ...mine.map((s) => `${s.from} ${title(s)}, ${place(s)}`), EVENT.url].join('\n')); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
   };
   const save = () => {
     const u = URL.createObjectURL(new Blob([ics(mine, lang)], { type: 'text/calendar' })), a = document.createElement('a');

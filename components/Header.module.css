@@ -1,5 +1,0 @@
-.lang{display:flex;order:1;border-radius:6px;box-shadow:inset 0 0 0 1.5px #ffffff66;font-size:15px;font-weight:600}
-.lang>*{display:grid;place-items:center;min-width:42px;height:42px;border-radius:6px;font-weight:600;text-decoration:none}
-.lang b{background:#fff;color:var(--ink)}
-.lang a:hover{color:var(--orl)}
-@media(max-width:940px){.lang{order:0;margin-right:-14px}.lang>*{min-width:38px;height:36px}}

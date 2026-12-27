@@ -18,7 +18,7 @@ export default function Home({ lang }: { lang: Lang }) {
   const t = T[lang], nums = ['200–250', String(t.topics.list.length), String(HALLS.length), '1'], join = <Go url={EVENT.registerUrl} text={t.register} soon={t.hero.soon} />;
   return (
     <>
-      <Header lang={lang} other={lang === 'az' ? '/en' : '/'} />
+      <Header lang={lang} />
       <main id="top">
         <header className="hero">
           <div className="copy">
@@ -83,7 +83,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </main>
       <footer className="foot">
         <Logos />
-        <nav aria-label={t.foot.label}><a href={lang === 'az' ? '/qaydalar' : '/en/rules'}>{t.rules.title}</a><a href={EVENT.luhive} target="_blank" rel="noopener">Luhive</a><a href="https://www.instagram.com/oyu.incubation/" target="_blank" rel="noopener">Instagram</a><a href="#top">{t.foot.top}</a></nav>
+        <nav aria-label={t.foot.label}><a href="/rules">{t.rules.title}</a><a href={EVENT.luhive} target="_blank" rel="noopener">Luhive</a><a href="https://www.instagram.com/oyu.incubation/" target="_blank" rel="noopener">Instagram</a><a href="#top">{t.foot.top}</a></nav>
       </footer>
     </>
   );

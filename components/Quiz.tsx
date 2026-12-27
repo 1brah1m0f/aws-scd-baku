@@ -8,7 +8,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
   const [n, setN] = useState(0), [picks, setPicks] = useState<number[]>([]), [done, setDone] = useState(false);
   const cur = t.list[n], pick = picks[n], score = picks.filter((p, i) => p === t.list[i].ok).length;
   const share = async () => {
-    const text = `${t.post(score, all)}\n${EVENT.url}/${lang === 'az' ? '' : 'en'}#test`;
+    const text = `${t.post(score, all)}\n${EVENT.url}/#test`;
     try { if (matchMedia('(pointer: coarse)').matches && navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 2000); } } catch {}
   };
   return (
