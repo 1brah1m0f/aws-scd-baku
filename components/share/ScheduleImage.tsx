@@ -1,28 +1,30 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { HALLS, Hall, Lang, Session } from '@/lib/event';
+import { HALLS, Hall, Session } from '@/lib/event';
 import { T } from '@/lib/text';
 import { ALL, MINE, SIZES, Size, drawProgram, loadArt } from '@/lib/poster';
-import s from './ProgramShare.module.css';
+import s from './ScheduleImage.module.css';
 
-// mode boşdursa bağlıdır, doludursa həmin hissənin şəkli açılır
-export default function ProgramShare({ lang, mode, setMode, plan }: { lang: Lang; mode: string; setMode: (m: string) => void; plan: Session[] }) {
-  const t = T[lang], p = t.pic;
+// An empty mode means closed, otherwise it names the part of the schedule to draw
+export default function ScheduleImage({ mode, setMode, plan }: { mode: string; setMode: (m: string) => void; plan: Session[] }) {
+  const t = T, p = t.pic;
   const box = useRef<HTMLDialogElement>(null), old = useRef('');
   const [size, setSize] = useState<Size>('post'), [pic, setPic] = useState<{ file: File; url: string } | null>(null), [touch, setTouch] = useState(false), [err, setErr] = useState(false);
   const key = plan.map((x) => x.id).join();
 
   useEffect(() => { const d = box.current!; if (mode && !d.open) d.showModal(); if (!mode && d.open) d.close(); }, [mode]);
+  // leaving the page must close it, otherwise it comes back open but no longer modal
+  useEffect(() => { const d = box.current!; return () => d.close(); }, []);
   useEffect(() => {
     if (!mode) return;
     let dead = false; setErr(false);
     loadArt().then((art) => {
       if (dead) return;
       const cv = document.createElement('canvas'); [cv.width, cv.height] = SIZES[size];
-      drawProgram(cv.getContext('2d')!, lang, size, mode, plan, art);
+      drawProgram(cv.getContext('2d')!, size, mode, plan, art);
       cv.toBlob((b) => {
         if (dead || !b) return;
-        const file = new File([b], `aws-scd-${lang === 'az' ? 'proqram' : 'schedule'}-${size}.png`, { type: 'image/png' }), url = URL.createObjectURL(b), was = old.current;
+        const file = new File([b], `aws-scd-schedule-${size}.png`, { type: 'image/png' }), url = URL.createObjectURL(b), was = old.current;
         old.current = url; setPic({ file, url }); setTouch(matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [file] }));
         if (was) setTimeout(() => URL.revokeObjectURL(was), 1000);
       }, 'image/png');
@@ -38,7 +40,7 @@ export default function ProgramShare({ lang, mode, setMode, plan }: { lang: Lang
   const seg = (list: string[][], v: string, set: (v: string) => void, label: string) => <div className="seg" role="group" aria-label={label}>{list.map(([k, t]) => <button type="button" key={k} aria-pressed={k === v} onClick={() => set(k)}>{t}</button>)}</div>;
 
   return (
-    <dialog ref={box} className={s.box} aria-labelledby="ps-h" onClose={() => setMode('')} onClick={(e) => { if (e.target === box.current) setMode(''); }}>
+    <dialog ref={box} className={s.box} aria-labelledby="ps-h" onClose={() => { if (!box.current?.open) setMode(''); }} onClick={(e) => { if (e.target === box.current) setMode(''); }}>
       <div className={s.in}>
         <div className={s.pic} data-s={size}>{pic && mode && <img src={pic.url} alt={p.alt} />}</div>
         <div className={s.ctl}>
