@@ -1,11 +1,19 @@
 # AWS Student Community Day Odlar Yurdu
 
-Tədbirin saytı. Next.js (App Router), TypeScript.
+Tədbirin saytı: https://aws-scd-baku.vercel.app
+
+Next.js (App Router) və TypeScript ilə yazılıb.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Tarix, məkan, linklər, proqram və mövzular bir fayldadır: `lib/event.ts`.
-`sponsorUrl` boş olduqda (`registerUrl` də eləcə) saytda düymə yerinə "tezliklə açılır" yazılır.
+## Nəyi harada dəyişmək olar
+
+- `lib/event.ts`: tarix, linklər, proqramın saatları və zalları
+- `lib/text.ts`: saytın bütün yazıları
+- `lib/speakers.ts`: spikerlər
+- `lib/sponsors.ts`: sponsorlar
+
+Gün bilinəndə `lib/event.ts` faylında `date` sətrini doldur, məsələn `'2027-04-15'`.
