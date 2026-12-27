@@ -13,7 +13,6 @@ export default function Sponsors({ lang }: { lang: Lang }) {
         <li><div><span className={s.logo}><img src="/logo/replit.svg" alt="" width={80} height={96} />Replit Baku</span><span>{t.replit}</span></div></li>
       </ul>
       <h3 className={s.cta}>{t.cta}</h3>
-      <p className="lead">{t.lead}</p>
       <div className="four">{t.offer.map(([h, p]) => <div key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>
       <Go url={EVENT.sponsorUrl} text={t.write} soon={t.soon} />
     </>

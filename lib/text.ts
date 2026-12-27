@@ -68,7 +68,7 @@ const az = {
     you: 'Sənin Adın', place: 'Bakı, Azərbaycan', started: 'Geri sayım başlayıb', left: ['gün sonra aprel', 'gün sonra görüşürük'], ticket: ['Tarix', 'Məkan', 'Təşkilatçı'], qr: 'Proqram saytda', pal: 'Dostum', come: ['sən', 'də gəl'], calls: (n: string) => `${n} çağırır`,
   },
   sp: {
-    title: 'Sponsorlar', luhive: 'İcmalar və tədbirlər üçün platforma', replit: 'Replit-in Bakıdakı icması', cta: 'Siz də qoşulmaq istəyirsiniz?', lead: 'Biz tələbəyik, ona görə hər dəstək yerinə düşür: pul, yemək, hədiyyə, texnika, ya da spiker. Əvəzində bunları edirik:',
+    title: 'Sponsorlar', luhive: 'İcmalar və tədbirlər üçün platforma', replit: 'Replit-in Bakıdakı icması', cta: 'Siz də qoşulmaq istəyirsiniz?',
     offer: [['Stend', 'İkinci zalda bütün gün tələbələrlə üzbəüz danışırsınız'], ['Workshop', 'Öz texnologiyanızı tələbələrlə birlikdə işlədib göstərirsiniz'], ['Səhnə', 'Açılışda özünüzü tanıdırsınız, paneldə danışırsınız'], ['Loqo', 'Saytda, səhnədə, beyclərdə və postlarda sizi görürlər']],
     write: 'Bizə yazın', soon: 'Müraciəti tezliklə açırıq',
   },
@@ -164,7 +164,7 @@ const en: typeof az = {
     you: 'Your Name', place: 'Baku, Azerbaijan', started: 'The countdown is on', left: ['days until April', 'days until we meet'], ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'], calls: (n) => `${n} invites you`,
   },
   sp: {
-    title: 'Sponsors', luhive: 'A platform for communities and events', replit: 'The Replit community in Baku', cta: 'Want to join them?', lead: 'We are students, so any support helps: money, food, gifts, equipment or a speaker. Here is what we do in return:',
+    title: 'Sponsors', luhive: 'A platform for communities and events', replit: 'The Replit community in Baku', cta: 'Want to join them?',
     offer: [['Stand', 'You talk to students face to face in the second hall all day'], ['Workshop', 'You show students your technology by using it with them'], ['Stage', 'You introduce yourself at the opening and speak on the panel'], ['Logo', 'People see you on the site, the stage, the badges and our posts']],
     write: 'Write to us', soon: 'Applications open soon',
   },
