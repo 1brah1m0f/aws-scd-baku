@@ -1,0 +1,57 @@
+name: Yeni sponsor və ya spiker
+description: Sayta təsdiqlənmiş sponsor və ya spiker əlavə etmək üçün
+title: "Yeni sponsor və ya spiker: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Bu səhifə hamıya açıqdır. Telefon nömrəsi və şəxsi e-poçt yazmayın.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kimi əlavə edirik?
+      options:
+        - Sponsor
+        - Spiker
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Ad
+      description: Şirkətin adı və ya spikerin adı və soyadı, saytda necə yazılmalıdırsa
+    validations:
+      required: true
+  - type: input
+    id: about
+    attributes:
+      label: Qısa təsvir, ingiliscə
+      description: Sponsor üçün nə iş gördüyü, spiker üçün vəzifəsi
+      placeholder: A platform for communities and events
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Sponsorun saytı, spikerin LinkedIn profili və ya öz saytı
+      placeholder: https://
+  - type: textarea
+    id: file
+    attributes:
+      label: Loqo və ya şəkil
+      description: Faylı bura sürüşdürün. Loqonun fonu şəffaf olsun, SVG daha yaxşıdır (qəbul olunmasa, ZIP edin). Spikerin şəkli portret, eni ən azı 600 piksel olsun.
+    validations:
+      required: true
+  - type: textarea
+    id: talk
+    attributes:
+      label: Çıxışın mövzusu və sessiyası
+      description: Yalnız spiker üçün. Hələ bilinmirsə, boş qoyun.
+  - type: checkboxes
+    id: confirmed
+    attributes:
+      label: Təsdiq
+      options:
+        - label: İştirak təsdiqlənib, ad və şəkli saytda göstərməyə icazə var
+          required: true

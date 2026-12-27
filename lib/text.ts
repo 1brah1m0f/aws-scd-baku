@@ -1,103 +1,41 @@
-// Saytın bütün yazıları: əvvəl az, sonra en. Birini dəyişəndə o birinə də bax.
-import { EVENT, Lang, TARGET } from './event';
+// All wording on the site.
+import { EVENT, SessionId, TARGET } from './event';
 
-const az = {
-  month: 'Aprel 2027', mon: 'Aprel', host: 'Odlar Yurdu Universiteti', address: 'Koroğlu Rəhimov küçəsi 13, Bakı', register: 'Luhive-də qoşul',
-  desc: 'Tələbələrin özlərinin təşkil etdiyi AWS günü: cloud, süni intellekt, DevOps və karyera.',
-  nav: { label: 'Əsas menyu', links: { proqram: 'Proqram', spikerler: 'Spikerlər', sponsorlar: 'Sponsorlar', mekan: 'Məkan', suallar: 'Suallar' }, join: 'Qoşul', open: 'Menyu', close: 'Bağla' },
-  hero: { see: 'Proqrama bax', soon: 'Qeydiyyatı tezliklə açırıq', city: 'Bakı: İsmailiyyə sarayı, Qız qalası, Alov qüllələri və Heydər Əliyev Mərkəzi', globe: 'Qlobus: Bakıdan dünyadakı AWS regionlarına gedən xətlər', here: 'Bakı, biz buradayıq' },
-  cities: {} as Record<string, string>,
-  count: { month: 'Aprelə qalıb', day: 'Tədbirə qalıb', units: ['gün', 'saat', 'dəqiqə', 'saniyə'], label: 'Geri sayım' },
-  big: 'Bu tədbiri biz tələbələr özümüz təşkil edirik. Bir gün cloud, süni intellekt və ilk iş haqqında danışacağıq.',
-  stats: ['tələbə', 'mövzu', 'zal', 'gün'],
-  halls: {
-    main: ['Əsas zal', 'Spikerlər burada danışır. Panel və tələbə layihələri də buradadır.'],
-    second: ['İkinci zal', 'Yorulanda bura keç. Otur, dincəl, şirkətlərlə və başqa tələbələrlə tanış ol. Bütün gün açıqdır.'],
-    ws: ['Workshop', 'Noutbukunu gətir, Amazon Bedrock ilə öz AI köməkçini yığ.'],
-  },
-  sessions: {
-    net: ['Networking', 'Otur, söhbət et, stendlərə bax. İstədiyin vaxt gir-çıx.'],
-    reg: ['Qeydiyyat', 'Beycini götür, qəhvəni iç, tanış ol'],
-    open: ['Açılış', 'Qısa salamlaşırıq və başlayırıq'],
-    key: ['Əsas çıxış', 'Cloud və süni intellekt tələbənin nəyinə lazımdır'],
-    cloud: ['AWS-də ilk layihə', 'Sıfırdan hesab açıb sayt qaldırırıq'],
-    ws1: ['Workshop: Amazon Bedrock', 'Öz sənədlərini bilən AI köməkçi yığırıq. 1-ci qrup'],
-    lunch: ['Nahar', 'Yemək və söhbət'],
-    sls: ['Serverless və CI/CD', 'Kodu push edirsən, sayt özü yenilənir'],
-    ws2: ['Workshop: Amazon Bedrock', 'Səhərki workshopun eynisi. 2-ci qrup'],
-    light: ['Qısa çıxışlar', 'Tələbələr layihələrini göstərir, hərəyə 7 dəqiqə'],
-    panel: ['Panel: ilk işi necə tapaq', 'Şirkətlər və məzunlar danışır, sən də sual verirsən'],
-    end: ['Bağlanış', 'Sağollaşırıq, qalan söhbət ikinci zalda'],
-  } as Record<string, string[]>,
-  topics: {
-    title: 'Nədən danışacağıq',
-    list: [
-      { name: 'Cloud-a giriş', text: 'Cloud nədir, nəyə lazımdır, necə işləyir. Heç nə bilmirsənsə, buradan başla.', learn: ['AWS hesabını təhlükəsiz açmaq', 'Saytını S3-ə qoymaq', 'Pulun nəyə getdiyini görmək'], flow: ['Brauzer', 'CloudFront', 'S3'] },
-      { name: 'Süni intellekt', text: 'Hazır modeli götürüb öz sənədlərini bilən köməkçi yığmaq.', learn: ['Özünə uyğun model seçmək', 'Cavabı öz sənədlərindən almaq', 'Sadə agent yığmaq'], flow: ['Sual', 'Sənəd axtarışı', 'Bedrock', 'Cavab'] },
-      { name: 'Serverless və DevOps', text: 'Kodu yazdın. Bəs başqaları onu necə açıb işlədəcək?', learn: ['Lambda ilə API yazmaq', 'Deploy-u avtomatik etmək', 'Nəsə xarab olanda loglara baxmaq'], flow: ['Git push', 'Test', 'Deploy', 'Lambda'] },
-      { name: 'Karyera və startap', text: 'İlk işi necə tapmaq, ideyaya necə başlamaq. Nə istəyirsən soruş.', learn: ['Layihəni CV-də yaxşı göstərmək', 'Hansı sertifikatın lazım olduğunu bilmək', 'İlk istifadəçini tapmaq'], flow: ['Layihə', 'Portfolio', 'Təcrübə', 'İş'] },
-    ],
-  },
-  prog: {
-    title: 'Proqram', filter: 'Zal üzrə seç', all: 'Hamısı', day: 'bütün gün', now: 'indi gedir', note: 'Proqram hələ tam dəqiq deyil, saatlar və mövzular dəyişə bilər.',
-    plan: 'Mənim planım', empty: 'Nəyə gəlmək istəyirsən? Üstünə bas, bura yığılsın. Eyni vaxtda olanlardan birini seçmək olur.', del: 'Sil', delFull: (t: string) => `${t} sessiyasını plandan çıxar`,
-    ics: 'Təqvimə yüklə', copy: 'Planı kopyala', copied: 'Kopyalandı', sharePlan: 'Planı şəkil kimi paylaş', share: 'Instagram üçün şəkil',
-  },
-  pic: {
-    close: 'Bağla', which: 'Hansını paylaşırsan?', full: 'Bütün proqram', size: 'Ölçü', share: 'Paylaş', save: 'Şəkli yüklə', alt: 'Proqram şəkli', fail: 'Şəkil alınmadı. İnternetinə bax, buranı bağlayıb bir də aç.',
-    phone: 'Açılan siyahıda Instagramı seç.', desk: 'Şəkil kompüterinə düşəcək. Telefondan girsən, birbaşa Instagrama ata bilərsən.', day: 'Bütün gün', until: (h: string) => `${h}-dək`, note: 'Saatlar hələ dəyişə bilər',
-  },
-  spk: { title: 'Spikerlər', sample: 'Nümunə', and: ' və ', note: 'Üstündə Nümunə yazılanlar hələ real spiker deyil. Kiminlə razılaşsaq, burada yazacağıq.' },
-  card: {
-    title: 'Gəldiyini hamı bilsin', lead: 'Adını yaz, dizayn seç, istəsən şəklini də qoy. Sonra post və ya story kimi paylaş.', name: 'Adın, soyadın', nameEx: 'Məsələn, Aysel Quliyeva', friend: 'Kimi çağırırsan?', friendEx: 'Dostunun adı',
-    photo: 'Şəklini əlavə et', photo2: 'Şəkli dəyiş', bad: 'Bu şəkil açılmadı. JPG və ya PNG seç.', verb: 'Yazı', color: 'Rəng', size: 'Ölçü', go: 'Yüklə və paylaş', note: 'Bu kart qeydiyyat deyil. Adını və şəklini heç yerə göndərmirik, səndə qalır.', alt: 'Paylaşım kartı', pick: 'Dizayn seç',
-    verbs: ['Mən gəlirəm', 'Mən qoşuluram', 'Mən çıxış edirəm', 'Mən təşkil edirəm'], themes: { narinci: 'Narıncı', qara: 'Qara', boz: 'Boz' },
-    names: { qlobus: 'Qlobus', baki: 'Bakı', foto: 'Şəkil', say: 'Geri sayım', bilet: 'Bilet', cagiris: 'Çağırış' },
-    you: 'Sənin Adın', left: ['gün sonra aprel', 'gün sonra görüşürük'], ticket: ['Tarix', 'Məkan', 'Təşkilatçı'], qr: 'Proqram saytda', pal: 'Dostum', come: ['sən', 'də gəl'],
-  },
-  sp: {
-    title: 'Sponsorlar', cta: 'Siz də qoşulmaq istəyirsiniz?',
-    offer: [['Stend', 'İkinci zalda bütün gün tələbələrlə üzbəüz danışırsınız'], ['Workshop', 'Öz texnologiyanızı tələbələrlə birlikdə işlədib göstərirsiniz'], ['Səhnə', 'Açılışda özünüzü tanıdırsınız, paneldə danışırsınız'], ['Loqo', 'Saytda, səhnədə, beyclərdə və postlarda sizi görürlər']],
-    write: 'Bizə yazın', soon: 'Müraciəti tezliklə açırıq',
-  },
-  place: { title: 'Harada olacaq', text: 'Zalları necə tapmağı tədbirə yaxın burada yazacağıq.', map: 'Xəritədə aç', alt: 'Xəritə' },
-  faq: {
-    title: 'Sualın var?',
-    list: [
-      ['Ayın neçəsindədir?', 'Apreldə olacaq, gününü hələ dəqiqləşdiririk. Bilən kimi burada və Luhive-də yazacağıq.'],
-      ['Kod yazmağı bilməliyəm?', 'Yox. Cloud və karyera söhbətləri sıfırdan başlayanlar üçündür. Workshopda da sadə kodu oxuya bilsən, bəs edir.'],
-      ['Özümlə nə gətirim?', 'Workshopa girəcəksənsə, noutbukunu və adapterini götür. Girmirsənsə, heç nə lazım deyil.'],
-      ['Axıra qədər qalmalıyam?', 'Yox. Sənə nə maraqlıdırsa, ona gəl, istəyəndə get.'],
-    ],
-  },
-  last: ['Apreldə görüşərik', 'Luhive-də bizə qoşul. Gün bilinəndə və qeydiyyat açılanda oradan xəbər verəcəyik.'],
-  foot: { label: 'Alt menyu', top: 'Yuxarı' },
-  rules: {
-    title: 'Davranış qaydaları', lead: 'Hamıya aiddir: gələnlərə, spikerlərə, sponsorlara və bizə.',
-    list: [
-      ['Hörmətlə danış', 'Heç kimi yaşına, cinsinə, görünüşünə, dilinə, dininə və ya nə qədər bildiyinə görə alçaltma.'],
-      ['Şəkil çəkəndə soruş', 'Kiminsə yaxından şəklini paylaşacaqsansa, əvvəl icazə al.'],
-      ['Yox deyirsə, yoxdur', 'Kimsə söhbəti davam etdirmək istəmirsə, israr etmə.'],
-      ['Sual ver', 'Axmaq sual olmur. Kimsə soruşanda gülmə, kömək et.'],
-      ['Problem varsa, de', 'Səni nəsə narahat edirsə və ya kiminsə narahat olduğunu görürsənsə, beyci olan təşkilatçıya yaxınlaş. Kömək edəcəyik.'],
-    ],
-    end: 'Qaydanı pozana əvvəl xəbərdarlıq edirik. Bir də etsə, tədbirdən çıxmasını xahiş edirik.', home: 'Ana səhifə',
-  },
-};
-
-const en: typeof az = {
-  month: 'April 2027', mon: 'April', host: 'Odlar Yurdu University', address: '13 Koroglu Rahimov Street, Baku', register: 'Join on Luhive',
+export const T = {
+  month: 'April 2027',
+  host: 'Odlar Yurdu University',
+  address: '13 Koroglu Rahimov Street, Baku',
+  register: 'Join on Luhive',
   desc: 'An AWS day run by students: cloud, AI, DevOps and careers.',
-  nav: { label: 'Main menu', links: { proqram: 'Schedule', spikerler: 'Speakers', sponsorlar: 'Sponsors', mekan: 'Venue', suallar: 'FAQ' }, join: 'Join', open: 'Menu', close: 'Close' },
-  hero: { see: 'See the schedule', soon: 'Registration opens soon', city: 'Baku: Ismailiyya Palace, Maiden Tower, Flame Towers and Heydar Aliyev Center', globe: 'Globe with lines from Baku to AWS regions around the world', here: 'Baku, we are here' },
-  cities: { 'eu-north-1': 'Stockholm', 'me-south-1': 'Bahrain', 'ap-south-1': 'Mumbai', 'il-central-1': 'Tel Aviv', 'eu-west-1': 'Ireland', 'af-south-1': 'Cape Town', 'ap-southeast-1': 'Singapore', 'me-central-1': 'UAE', 'ap-south-2': 'Hyderabad', 'eu-south-2': 'Spain', 'ap-southeast-5': 'Malaysia', 'eu-central-2': 'Zurich', 'ap-northeast-1': 'Tokyo', 'ap-northeast-2': 'Seoul', 'ap-east-1': 'Hong Kong', 'ap-east-2': 'Taipei', 'ap-southeast-3': 'Jakarta', 'ap-southeast-7': 'Thailand', 'ap-southeast-2': 'Sydney', 'ap-southeast-4': 'Melbourne', 'ap-southeast-6': 'New Zealand', 'us-east-1': 'N. Virginia', 'us-east-2': 'Ohio', 'us-west-1': 'N. California', 'us-west-2': 'Oregon', 'ca-central-1': 'Canada', 'ca-west-1': 'Calgary', 'mx-central-1': 'Mexico', 'sa-east-1': 'São Paulo' },
-  count: { month: 'Until April', day: 'Until the event', units: ['days', 'hours', 'minutes', 'seconds'], label: 'Countdown' },
-  big: 'We are students and we run this event ourselves. One day to talk about cloud, AI and your first job.',
-  stats: ['students', 'topics', 'halls', 'day'],
+  skip: 'Skip to content',
+  nav: {
+    label: 'Main menu', join: 'Join', open: 'Menu', close: 'Close',
+    links: { schedule: 'Schedule', speakers: 'Speakers', sponsors: 'Sponsors', venue: 'Venue', faq: 'FAQ' },
+  },
+  hero: {
+    see: 'See the schedule', soon: 'Registration opens soon', tba: 'day to be announced',
+    city: 'Baku skyline: Ismailiyya Palace, Maiden Tower, Flame Towers and Heydar Aliyev Center',
+    globe: 'Globe with lines from Baku to AWS regions around the world',
+    here: 'Baku, we are here', pause: 'Pause the globe', play: 'Spin the globe',
+    flames: 'Light up the Flame Towers', by: 'Organised by Odlar Yurdu University, OYU Startup and Incubation Center and the AWS Student Builder Group at OYU',
+  },
+  days: {
+    month: ['day until April', 'days until April'], day: ['day until we meet', 'days until we meet'], today: 'days left, we meet today',
+    text: 'We are still settling the exact day. It will be posted here and on Luhive first.',
+    textSet: 'Doors open at 09:00. Bring a friend.',
+  },
+  about: {
+    big: 'We are students and we run this event ourselves. One day to talk about cloud, AI and your first job.',
+    facts: [
+      ['Who', 'We expect 200+ students. Complete beginners are welcome.'],
+      ['When', '09:00 to 17:30. Come for one talk or the whole day.'],
+      ['Bring', 'A laptop, if you join the workshop. Otherwise just yourself.'],
+    ],
+  },
   halls: {
-    main: ['Main hall', 'The talks are here, and so are the panel and student projects.'],
-    second: ['Second hall', 'Tired? Come here. Sit down, take a break, meet companies and other students. Open all day.'],
-    ws: ['Workshop', 'Bring your laptop and build your own AI assistant with Amazon Bedrock.'],
+    main: ['Main hall', 'Talks, the panel and student projects'],
+    ws: ['Workshop', 'Bring your laptop, build an AI assistant'],
+    second: ['Second hall', 'Stands, coffee and company people, all day'],
   },
   sessions: {
     net: ['Networking', 'Sit down, talk, look around the stands. Come and go as you like.'],
@@ -112,39 +50,74 @@ const en: typeof az = {
     light: ['Lightning talks', 'Students show their projects, 7 minutes each'],
     panel: ['Panel: your first job', 'Companies and graduates talk, you ask questions'],
     end: ['Closing', 'We say goodbye, then more chat in the second hall'],
-  },
+  } satisfies Record<SessionId, [string, string]>,
   topics: {
     title: 'What we will talk about',
+    // icon: a drawing in components/dots/icons.ts
     list: [
-      { name: 'Getting into cloud', text: 'What cloud is, why you need it and how it works. If you know nothing yet, start here.', learn: ['Opening an AWS account safely', 'Putting your site on S3', 'Seeing where the money goes'], flow: ['Browser', 'CloudFront', 'S3'] },
-      { name: 'AI', text: 'Taking a ready model and building an assistant that knows your files.', learn: ['Picking the right model', 'Getting answers from your own files', 'Building a simple agent'], flow: ['Question', 'File search', 'Bedrock', 'Answer'] },
-      { name: 'Serverless and DevOps', text: 'You wrote the code. How do other people get to use it?', learn: ['Writing an API with Lambda', 'Making deploys automatic', 'Checking the logs when something breaks'], flow: ['Git push', 'Test', 'Deploy', 'Lambda'] },
-      { name: 'Careers and startups', text: 'How to find your first job and how to start on an idea. Ask anything.', learn: ['Showing a project well on your CV', 'Knowing which certificate you need', 'Finding your first user'], flow: ['Project', 'Portfolio', 'Internship', 'Job'] },
+      { icon: 'cloud', name: 'Getting into cloud', text: 'What cloud is, why you need it and how it works. If you know nothing yet, start here.', learn: ['Opening an AWS account safely', 'Putting your site on S3', 'Seeing where the money goes'] },
+      { icon: 'chat', name: 'AI', text: 'Taking a ready model and building an assistant that knows your files.', learn: ['Picking the right model', 'Getting answers from your own files', 'Building a simple agent'] },
+      { icon: 'loop', name: 'Serverless and DevOps', text: 'You wrote the code. How do other people get to use it?', learn: ['Writing an API with Lambda', 'Making deploys automatic', 'Checking the logs when something breaks'] },
+      { icon: 'steps', name: 'Careers and startups', text: 'How to find your first job and how to start on an idea. Ask anything.', learn: ['Showing a project well on your CV', 'Knowing which certificate you need', 'Finding your first user'] },
     ],
   },
   prog: {
-    title: 'Schedule', filter: 'Choose a hall', all: 'All', day: 'all day', now: 'on now', note: 'The schedule is not final yet. Times and topics may change.',
-    plan: 'My plan', empty: 'What do you want to come to? Tap it and it lands here. If two run at the same time, you can pick one.', del: 'Remove', delFull: (t) => `Remove ${t} from my plan`,
-    ics: 'Add to calendar', copy: 'Copy my plan', copied: 'Copied', sharePlan: 'Share my plan as an image', share: 'Image for Instagram',
+    title: 'Schedule', filter: 'Choose a hall', all: 'All', now: 'on now',
+    lead: 'Tap what you want to come to and it becomes your plan. If two sessions run at the same time, you can keep one.',
+    note: 'The schedule is not final yet. Times and topics may change.',
+    plan: 'My plan', clear: 'Clear', cleared: 'Your plan is empty',
+    added: (t: string) => `Added: ${t}`, removed: (t: string) => `Removed: ${t}`, swapped: (t: string, old: string) => `${t} replaced ${old}, they run at the same time.`,
+    ics: 'Add to calendar', copy: 'Copy', copied: 'Copied', copyFail: 'Could not copy. Try sharing it as an image.',
+    pick: 'Same time, pick one', free: 'No workshop now, come to the main hall.', show: 'Show', hide: 'Hide',
+    sharePlan: 'Share as image', share: 'Schedule as an image',
   },
   pic: {
-    close: 'Close', which: 'What are you sharing?', full: 'Full schedule', size: 'Size', share: 'Share', save: 'Download image', alt: 'Schedule image', fail: 'The image did not load. Check your internet, then close this and open it again.',
-    phone: 'Pick Instagram from the list that opens.', desk: 'The image downloads to your computer. On your phone you can send it straight to Instagram.', day: 'All day', until: (h) => `until ${h}`, note: 'Times may still change',
+    close: 'Close', which: 'What are you sharing?', full: 'Full schedule', size: 'Size', share: 'Share', save: 'Download image', alt: 'Schedule image',
+    fail: 'The image did not load. Check your internet, then close this and open it again.',
+    phone: 'Pick Instagram from the list that opens.', desk: 'The image downloads to your computer. On your phone you can send it straight to Instagram.',
+    day: 'All day', until: (h: string) => `until ${h}`, note: 'Times may still change',
   },
-  spk: { title: 'Speakers', sample: 'Sample', and: ' and ', note: 'Cards marked Sample are not real speakers yet. We will add people here as they confirm.' },
+  spk: {
+    title: 'Speakers', more: 'More speakers are on the way',
+    moreText: 'We add people here as they confirm. New names go up on Luhive first.', follow: 'Follow on Luhive',
+    soon: 'We will post the topic soon',
+  },
   card: {
-    title: 'Tell people you’re coming', lead: 'Type your name, pick a design and add your photo if you like. Then share it as a post or a story.', name: 'Your name', nameEx: 'For example, Aysel Guliyeva', friend: 'Who are you inviting?', friendEx: 'Your friend’s name',
-    photo: 'Add your photo', photo2: 'Change photo', bad: 'That image did not open. Pick a JPG or PNG.', verb: 'Text', color: 'Colour', size: 'Size', go: 'Download and share', note: 'This card is not a registration. We don’t send your name or photo anywhere, they stay with you.', alt: 'Share card', pick: 'Choose a design',
-    verbs: ['I’m going', 'I’m joining', 'I’m speaking', 'I’m organising'], themes: { narinci: 'Orange', qara: 'Black', boz: 'Grey' },
+    title: 'Tell people you’re coming', lead: 'Type your name, pick a design and add your photo if you like. Then share it as a post or a story.',
+    name: 'Your name', nameEx: 'For example, Aysel Guliyeva', friend: 'Who are you inviting?', friendEx: 'Your friend’s name',
+    photo: 'Add your photo', photo2: 'Change photo', bad: 'That image did not open. Pick a JPG or PNG.',
+    verb: 'Text', color: 'Colour', size: 'Size', go: 'Download and share',
+    note: 'This card is not a registration. We don’t send your name or photo anywhere, they stay with you.',
+    alt: 'Share card', pick: 'Choose a design',
+    verbs: ['I’m going', 'I’m speaking', 'I’m organising'],
+    themes: { narinci: 'Orange', qara: 'Black', boz: 'Grey' },
     names: { qlobus: 'Globe', baki: 'Baku', foto: 'Photo', say: 'Countdown', bilet: 'Ticket', cagiris: 'Invite' },
-    you: 'Your Name', left: ['days until April', 'days until we meet'], ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'],
+    you: 'Your Name', ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'],
   },
   sp: {
-    title: 'Sponsors', cta: 'Want to join them?',
-    offer: [['Stand', 'You talk to students face to face in the second hall all day'], ['Workshop', 'You show students your technology by using it with them'], ['Stage', 'You introduce yourself at the opening and speak on the panel'], ['Logo', 'People see you on the site, the stage, the badges and our posts']],
-    write: 'Write to us', soon: 'Applications open soon',
+    title: 'Sponsors', cta: 'Meet your future colleagues',
+    offer: [
+      ['Stand', 'You talk to students face to face in the second hall all day'],
+      ['Workshop', 'You show students your technology by using it with them'],
+      ['Stage', 'You introduce yourself at the opening and speak on the panel'],
+      ['Logo', 'People see you on the site, the stage, the badges and our posts'],
+    ],
+    write: 'Write to us', dm: 'Message us on Instagram',
+    ask: 'We expect 200+ students. You can take one of these or all four. Tell us what you want to show and we will plan it together.',
+    next: 'WHO IS NEXT?', nextText: 'More sponsors will be announced. Your company can be one of them.',
   },
-  place: { title: 'Where it is', text: 'We will post how to find the halls closer to the event.', map: 'Open in Maps', alt: 'Map' },
+  place: {
+    title: 'Where it is', metro: 'The nearest metro is Ganjlik, about 600 metres in a straight line.',
+    text: 'We will post how to find the halls closer to the event.', map: 'Open in Google Maps',
+    alt: 'Street map around Odlar Yurdu University with Ganjlik and Nariman Narimanov metro stations',
+    credit: 'Map data © OpenStreetMap contributors',
+    // left and top in percent, printed by scripts/map.mjs
+    pins: [
+      { name: 'Odlar Yurdu University', x: 47.1, y: 54.9, main: true },
+      { name: 'Ganjlik', x: 30.9, y: 42.4 },
+      { name: 'Nariman Narimanov', x: 77.7, y: 26 },
+    ],
+  },
   faq: {
     title: 'Got a question?',
     list: [
@@ -155,7 +128,11 @@ const en: typeof az = {
     ],
   },
   last: ['See you in April', 'Join us on Luhive. We will tell you there when the date is set and registration opens.'],
-  foot: { label: 'Footer menu', top: 'Back to top' },
+  foot: { label: 'Footer menu', top: 'Back to top', code: 'Source code' },
+  lost: {
+    code: '404', title: 'This region does not exist',
+    text: 'Neither does az-baku-1, but we are working on that one.', home: 'Back to the home page',
+  },
   rules: {
     title: 'Code of conduct', lead: 'It applies to everyone: guests, speakers, sponsors and us.',
     list: [
@@ -169,5 +146,10 @@ const en: typeof az = {
   },
 };
 
-export const T: Record<Lang, typeof az> = { az, en };
-export const dateText = (l: Lang) => (EVENT.date ? new Intl.DateTimeFormat(l === 'az' ? 'az' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Baku' }).format(Date.parse(TARGET)) : T[l].month);
+/** The words after the number of days */
+export const daysText = (n: number) => (EVENT.date && n === 0 ? T.days.today : T.days[EVENT.date ? 'day' : 'month'][n === 1 ? 0 : 1]);
+
+export const dateText = () =>
+  EVENT.date
+    ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Baku' }).format(Date.parse(TARGET))
+    : T.month;
