@@ -1,0 +1,26 @@
+name: Xəta
+description: Saytda nəsə işləmir və ya səhv görünür
+title: "Xəta: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Nə baş verir?
+      description: Nə etdiniz, nə gözləyirdiniz və nə oldu? Ekran şəklini də bura sürüşdürə bilərsiniz.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Saytın hansı hissəsində?
+      placeholder: Proqram, spikerlər, xəritə
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Cihaz və brauzer
+      placeholder: iPhone 13, Safari
+    validations:
+      required: true
