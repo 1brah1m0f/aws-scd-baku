@@ -1,9 +1,10 @@
-// Sponsorlar. Yenisini əlavə etmək üçün loqonu public/logo/ qovluğuna qoy və siyahıya sətir yaz.
-// url boşdursa, kart link olmur. name yalnız loqonun içində ad yoxdursa yazılır, w və h loqonun ölçüsüdür
-import type { Lang } from './event';
-export type Sponsor = { id: string; logo: string; alt: string; w: number; h: number; name?: string; tall?: boolean; url?: string; text: Record<Lang, string> };
+// To add a sponsor: put a logo with a transparent background into public/logo/ and add a line here.
+// `name` is only for logos that do not contain the name. w and h are the logo's own size:
+// the page uses their proportions to give every logo the same weight, so crop empty space around the logo.
+export type Sponsor = { id: string; logo: string; alt: string; w: number; h: number; name?: string; url?: string; text: string };
+
 export const SPONSORS: Sponsor[] = [
-  { id: 'luhive', logo: 'luhive.webp', alt: 'Luhive', w: 450, h: 92, url: 'https://luhive.com', text: { az: 'İcmalar və tədbirlər üçün platforma', en: 'A platform for communities and events' } },
-  { id: 'replit', logo: 'replit.svg', alt: '', w: 80, h: 96, name: 'Replit Baku', text: { az: 'Replit-in Bakıdakı icması', en: 'The Replit community in Baku' } },
-  { id: 'asc', logo: 'asc.svg', alt: 'Azerbaijan Startup Community', w: 626, h: 306, tall: true, text: { az: 'Azərbaycanın startap icması', en: 'The startup community of Azerbaijan' } },
+  { id: 'luhive', logo: 'luhive.svg', alt: 'Luhive', w: 94, h: 19, url: 'https://luhive.com', text: 'A platform for communities and events' },
+  { id: 'replit', logo: 'replit.svg', alt: '', w: 80, h: 96, name: 'Replit Baku', text: 'The Replit community in Baku' },
+  { id: 'asc', logo: 'asc.svg', alt: 'Azerbaijan Startup Community', w: 626, h: 306, text: 'The startup community of Azerbaijan' },
 ];
