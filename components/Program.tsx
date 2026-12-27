@@ -1,21 +1,24 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { EVENT, HALLS, PROGRAM, Session, at } from '@/lib/event';
+import { EVENT, HALLS, Hall, Lang, PROGRAM, Session, at } from '@/lib/event';
+import { T, dateText } from '@/lib/text';
 import { ALL, MINE } from '@/lib/poster';
 import ProgramShare from './ProgramShare';
 import ps from './ProgramShare.module.css';
 
 const KEY = 'scd-plan';
 
-const ics = (list: Session[]) => {
+const ics = (list: Session[], lang: Lang) => {
+  const t = T[lang];
   const z = (t: number) => new Date(t).toISOString().replace(/[-:]|\.\d+/g, ''), esc = (s: string) => s.replace(/[\\;,]/g, '\\$&');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AWS SCD Baku//AZ',
-    ...list.flatMap((s) => ['BEGIN:VEVENT', `UID:${s.id}@aws-scd-baku`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(at(s.from))}`, `DTEND:${z(at(s.to))}`, `SUMMARY:${esc(s.title)}`, `LOCATION:${esc(s.hall)}`, `DESCRIPTION:${esc(EVENT.fullName + '. ' + s.text)}`, 'END:VEVENT']),
+    ...list.flatMap((s) => ['BEGIN:VEVENT', `UID:${s.id}@aws-scd-baku`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(at(s.from))}`, `DTEND:${z(at(s.to))}`, `SUMMARY:${esc(t.sessions[s.id][0])}`, `LOCATION:${esc(t.halls[s.hall][0])}`, `DESCRIPTION:${esc(EVENT.fullName + '. ' + t.sessions[s.id][1])}`, 'END:VEVENT']),
     'END:VCALENDAR'].join('\r\n');
 };
 
-export default function Program() {
-  const [hall, setHall] = useState(ALL), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false), [share, setShare] = useState('');
+export default function Program({ lang }: { lang: Lang }) {
+  const t = T[lang], p = t.prog, title = (s: Session) => t.sessions[s.id][0], place = (s: Session) => t.halls[s.hall][0];
+  const [hall, setHall] = useState<string>(ALL), [plan, setPlan] = useState<string[]>([]), [now, setNow] = useState(0), [done, setDone] = useState(false), [share, setShare] = useState('');
   useEffect(() => {
     try { const p = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(p)) setPlan(p); } catch {}
     setNow(Date.now());
@@ -31,10 +34,10 @@ export default function Program() {
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
   };
   const copy = async () => {
-    try { await navigator.clipboard.writeText([`${EVENT.fullName}, ${EVENT.monthText}`, ...mine.map((s) => `${s.from} ${s.title}, ${s.hall}`), EVENT.url].join('\n')); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
+    try { await navigator.clipboard.writeText([`${EVENT.fullName}, ${dateText(lang)}`, ...mine.map((s) => `${s.from} ${title(s)}, ${place(s)}`), EVENT.url + (lang === 'az' ? '' : '/en')].join('\n')); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
   };
   const save = () => {
-    const u = URL.createObjectURL(new Blob([ics(mine)], { type: 'text/calendar' })), a = document.createElement('a');
+    const u = URL.createObjectURL(new Blob([ics(mine, lang)], { type: 'text/calendar' })), a = document.createElement('a');
     a.href = u; a.download = 'aws-scd-baku.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
   };
 
@@ -46,8 +49,8 @@ export default function Program() {
     const on = plan.includes(s.id), live = !!EVENT.date && now >= at(s.from) && now < at(s.to);
     return (
       <button key={s.id} className="sess" aria-pressed={on} onClick={() => toggle(s)}>
-        <b>{s.title}</b><span>{s.text}</span>
-        <small>{s.hall}, {s.all ? 'bütün gün' : `${s.to}-dək`}{live && <em>indi gedir</em>}</small><i aria-hidden />
+        <b>{title(s)}</b><span>{t.sessions[s.id][1]}</span>
+        <small>{place(s)}, {s.all ? p.day : <span style={{ whiteSpace: 'nowrap' }}>{s.from}–{s.to}</span>}{live && <em>{p.now}</em>}</small><i aria-hidden />
       </button>
     );
   };
@@ -56,8 +59,8 @@ export default function Program() {
     <div className="prog">
       <div>
         <div className={ps.bar}>
-          <div className="seg" role="group" aria-label="Zal üzrə seç">{[ALL, ...HALLS.map((h) => h.name)].map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h}</button>)}</div>
-          <button className={`btn hot ${ps.open}`} onClick={() => setShare(hall)}>Instagram üçün şəkil</button>
+          <div className="seg" role="group" aria-label={p.filter}>{[ALL, ...HALLS].map((h) => <button key={h} aria-pressed={h === hall} onClick={() => setHall(h)}>{h === ALL ? p.all : t.halls[h as Hall][0]}</button>)}</div>
+          <button className={`btn hot ${ps.open}`} onClick={() => setShare(hall)}>{p.share}</button>
         </div>
         {day.length > 0 && <div className="allday">{day.map(card)}</div>}
         <ol className="slots">
@@ -68,19 +71,19 @@ export default function Program() {
             </li>
           ))}
         </ol>
-        <p className="note">İlkin proqramdır, saatlar və mövzular dəyişə bilər.</p>
+        <p className="note">{p.note}</p>
       </div>
       <aside className="plan" aria-live="polite">
-        <h3>Mənim planım</h3>
+        <h3>{p.plan}</h3>
         {mine.length ? (
           <>
-            <ul>{mine.map((s) => <li key={s.id}><time>{s.from}</time><span>{s.title}</span><button onClick={() => toggle(s)} aria-label={`${s.title} sessiyasını plandan çıxar`}>Sil</button></li>)}</ul>
-            {EVENT.date ? <button className="btn" onClick={save}>Təqvimə yüklə</button> : <button className="btn" onClick={copy}>{done ? 'Kopyalandı' : 'Planı kopyala'}</button>}
-            <button className={ps.mine} onClick={() => setShare(MINE)}>Planı şəkil kimi paylaş</button>
+            <ul>{mine.map((s) => <li key={s.id}><time>{s.from}</time><span>{title(s)}</span><button onClick={() => toggle(s)} aria-label={p.delFull(title(s))}>{p.del}</button></li>)}</ul>
+            {EVENT.date ? <button className="btn" onClick={save}>{p.ics}</button> : <button className="btn" onClick={copy}>{done ? p.copied : p.copy}</button>}
+            <button className={ps.mine} onClick={() => setShare(MINE)}>{p.sharePlan}</button>
           </>
-        ) : <p>Maraqlı sessiyaya toxun, bura düşsün. Eyni vaxta düşənlərdən biri qalır.</p>}
+        ) : <p>{p.empty}</p>}
       </aside>
-      <ProgramShare mode={share} setMode={setShare} plan={mine} />
+      <ProgramShare lang={lang} mode={share} setMode={setShare} plan={mine} />
     </div>
   );
 }

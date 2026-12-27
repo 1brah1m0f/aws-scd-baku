@@ -1,19 +1,21 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CARDS, SIZES, THEMES, TONE, VERBS, paint, setFont } from '@/lib/cards';
+import { CARDS, SIZES, TONE, paint, setFont } from '@/lib/cards';
 import { FONT } from '@/lib/dots';
+import type { Lang } from '@/lib/event';
+import { T } from '@/lib/text';
 import s from './ShareCard.module.css';
 
-const LIST = CARDS.filter((c) => c.id !== 'elan');
 type Size = 'post' | 'story';
 
-export default function ShareCard() {
+export default function ShareCard({ lang }: { lang: Lang }) {
+  const t = T[lang].card;
   const big = useRef<HTMLCanvasElement>(null), strip = useRef<HTMLDivElement>(null);
   const ptr = useRef({ x: 0, y: 0, f: 0, on: false });
   const [card, setCard] = useState('qlobus'), [name, setName] = useState(''), [friend, setFriend] = useState('');
-  const [verb, setVerb] = useState(VERBS[0]), [tone, setTone] = useState<Record<string, string>>(TONE), [size, setSize] = useState<Size>('post');
+  const [verb, setVerb] = useState(t.verbs[0]), [tone, setTone] = useState<Record<string, string>>(TONE), [size, setSize] = useState<Size>('post');
   const [photo, setPhoto] = useState<{ img: ImageBitmap } | null>(null), [ready, setReady] = useState(0), [err, setErr] = useState('');
-  const opt = (id: string) => ({ name, friend, verb, size, photo, theme: tone[id] });
+  const opt = (id: string) => ({ lang, name, friend, verb, size, photo, theme: tone[id] });
 
   useEffect(() => { Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px ${FONT}`, 'Aaəğış'))).then(() => { setFont(FONT); setReady(1); }); }, []);
 
@@ -38,7 +40,7 @@ export default function ShareCard() {
 
   const pick = async (f?: File) => {
     if (!f) return;
-    try { setPhoto({ img: await createImageBitmap(f) }); setCard('portret'); setErr(''); } catch { setErr('Bu şəkil açılmadı, JPG və ya PNG seç.'); }
+    try { setPhoto({ img: await createImageBitmap(f) }); setCard('portret'); setErr(''); } catch { setErr(t.bad); }
   };
   const save = () => {
     const cv = document.createElement('canvas'); [cv.width, cv.height] = SIZES[size];
@@ -63,25 +65,25 @@ export default function ShareCard() {
   return (
     <div className={s.box}>
       <div className={s.text}>
-        <h2>Gəldiyini göstər</h2>
-        <p className="lead">Dizaynı seç, adını yaz, istəsən şəklini əlavə et. Post və ya story kimi paylaş.</p>
+        <h2>{t.title}</h2>
+        <p className="lead">{t.lead}</p>
       </div>
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <label htmlFor="nm">Ad və soyad</label>
-        <input id="nm" value={name} maxLength={32} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder="Məsələn, Aysel Quliyeva" />
-        {card === 'cagiris' && <><label htmlFor="fr">Kimi çağırırsan?</label><input id="fr" value={friend} maxLength={20} onChange={(e) => setFriend(e.target.value)} placeholder="Dostunun adı" /></>}
-        {card === 'portret' && <div><label className={`btn line ${s.file}`}>{photo ? 'Şəkli dəyiş' : 'Şəklini əlavə et'}<input type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0])} /></label>{err && <p role="alert">{err}</p>}</div>}
-        <span className={s.lb}>Yazı</span>{seg(VERBS.map((v) => [v, v]), verb, setVerb)}
-        <span className={s.lb}>Rəng</span>{seg(Object.entries(THEMES).map(([k, t]) => [k, t.label]), tone[card], (k) => setTone({ ...tone, [card]: k }))}
-        <span className={s.lb}>Ölçü</span>{seg([['post', 'Post'], ['story', 'Story']], size, (v) => setSize(v as Size))}
-        <button className={`btn ${s.go}`} type="submit">Yüklə və paylaş</button>
-        <p className="note">Kart qeydiyyatı əvəz etmir. Adın və şəklin heç yerə göndərilmir.</p>
+        <label htmlFor="nm">{t.name}</label>
+        <input id="nm" value={name} maxLength={32} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder={t.nameEx} />
+        {card === 'cagiris' && <><label htmlFor="fr">{t.friend}</label><input id="fr" value={friend} maxLength={20} onChange={(e) => setFriend(e.target.value)} placeholder={t.friendEx} /></>}
+        {card === 'portret' && <div><label className={`btn line ${s.file}`}>{photo ? t.photo2 : t.photo}<input type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0])} /></label>{err && <p role="alert">{err}</p>}</div>}
+        <span className={s.lb}>{t.verb}</span>{seg(t.verbs.map((v) => [v, v]), verb, setVerb)}
+        <span className={s.lb}>{t.color}</span>{seg(Object.entries(t.themes), tone[card], (k) => setTone({ ...tone, [card]: k }))}
+        <span className={s.lb}>{t.size}</span>{seg([['post', 'Post'], ['story', 'Story']], size, (v) => setSize(v as Size))}
+        <button className={`btn ${s.go}`} type="submit">{t.go}</button>
+        <p className="note">{t.note}</p>
       </form>
       <div className={s.view}>
-        <canvas ref={big} width={SIZES[size][0]} height={SIZES[size][1]} role="img" aria-label={`Paylaşım kartı: ${name || 'sənin adın'}, ${verb}`}
+        <canvas ref={big} width={SIZES[size][0]} height={SIZES[size][1]} role="img" aria-label={`${t.alt}: ${name || t.you}, ${verb}`}
           onPointerMove={move} onPointerDown={move} onPointerLeave={out} onPointerCancel={out} />
-        <div className={s.strip} ref={strip} role="group" aria-label="Dizayn seç">
-          {LIST.map((c) => <button type="button" key={c.id} aria-pressed={c.id === card} onClick={() => setCard(c.id)}><canvas data-c={c.id} aria-hidden />{c.name}</button>)}
+        <div className={s.strip} ref={strip} role="group" aria-label={t.pick}>
+          {CARDS.map((c) => <button type="button" key={c} aria-pressed={c === card} onClick={() => setCard(c)}><canvas data-c={c} aria-hidden />{t.names[c as keyof typeof t.names]}</button>)}
         </div>
       </div>
     </div>

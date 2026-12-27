@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { PROGRAM } from '@/lib/event';
+import { Lang, PROGRAM } from '@/lib/event';
 import { SPEAKERS } from '@/lib/speakers';
+import { T } from '@/lib/text';
 import { FONT, raster } from '@/lib/dots';
 import s from './Speakers.module.css';
 
@@ -52,30 +53,31 @@ function Initials({ name }: { name: string }) {
   return <canvas ref={ref} width={N * G} height={M * G} aria-hidden />;
 }
 
-export default function Speakers() {
+export default function Speakers({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <>
       <ul className={s.grid}>
         {SPEAKERS.map((p) => {
-          const ses = PROGRAM.find((x) => x.id === p.session), times = PROGRAM.filter((x) => x.title === ses?.title).map((x) => x.from).join(' və ');
+          const ses = PROGRAM.find((x) => x.id === p.session), name = ses && t.sessions[ses.id][0], times = PROGRAM.filter((x) => t.sessions[x.id][0] === name).map((x) => x.from).join(t.spk.and);
           return (
             <li key={p.name} className={s.card}>
               <div className={s.pic}>
                 {p.photo ? <img src={p.photo} alt={p.name} /> : <Initials name={p.name} />}
-                {p.sample && <span className={s.tag}>Nümunə</span>}
+                {p.sample && <span className={s.tag}>{t.spk.sample}</span>}
               </div>
               <h3>{p.name}</h3>
-              <p>{p.role}</p>
-              <p className={s.topic}>{p.topic}</p>
+              <p>{p.role[lang]}</p>
+              <p className={s.topic}>{p.topic?.[lang] || (ses && t.sessions[ses.id][1])}</p>
               <div className={s.links}>
-                {ses && <a href="#proqram"><b>{ses.hall}</b>, {times}</a>}
+                {ses && <a href="#proqram"><b>{t.halls[ses.hall][0]}</b>, {times}</a>}
                 {p.link && <a href={p.link} target="_blank" rel="noopener"><b>LinkedIn</b></a>}
               </div>
             </li>
           );
         })}
       </ul>
-      {SPEAKERS.some((p) => p.sample) && <p className="note">Üstündə Nümunə yazılan kartlar şərtidir. Təsdiqlənən spikerlər burada elan olunacaq.</p>}
+      {SPEAKERS.some((p) => p.sample) && <p className="note">{t.spk.note}</p>}
     </>
   );
 }

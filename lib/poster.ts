@@ -1,10 +1,11 @@
 // Proqramı Instagram üçün şəkil kimi çəkir: post 1080×1350, story 1080×1920
-import { EVENT, PROGRAM, Session, dateText } from './event';
+import { EVENT, Hall, Lang, PROGRAM, Session } from './event';
+import { T, dateText } from './text';
 import { fit, put, setFont } from './cards';
 import { HOME, drawGlobe } from './globe.js';
 import { FONT } from './dots';
 
-export const ALL = 'Hamısı', MINE = 'Mənim planım';
+export const ALL = 'all', MINE = 'mine';
 export const SIZES = { post: [1080, 1350], story: [1080, 1920] };
 export type Size = keyof typeof SIZES;
 
@@ -18,11 +19,12 @@ export const loadArt = () => (art ??= Promise.all([
   ...[500, 600, 700].map((w) => document.fonts.load(`${w} 40px ${FONT}`, 'Aaəğış')),
 ]).then((r) => r.slice(0, 4) as HTMLImageElement[]).catch((e) => { art = null; throw e; }));
 
-export function drawProgram(c: CanvasRenderingContext2D, size: Size, mode: string, plan: Session[], [city, ...logos]: HTMLImageElement[]) {
+export function drawProgram(c: CanvasRenderingContext2D, lang: Lang, size: Size, mode: string, plan: Session[], [city, ...logos]: HTMLImageElement[]) {
   setFont(FONT);
+  const t = T[lang];
   const [W, H] = SIZES[size], story = size === 'story', wide = (t: string, s: number, w: number) => { fit(c, t, 1, 1, w); return (c.measureText(t).width * s) / 100; };
   const list = mode === MINE ? plan : PROGRAM.filter((s) => mode === ALL || s.hall === mode), rows = list.filter((s) => !s.all), bands = list.filter((s) => s.all);
-  const one = mode !== ALL && mode !== MINE, title = mode === ALL ? 'Proqram' : mode;
+  const one = mode !== ALL && mode !== MINE, title = mode === ALL ? t.prog.title : mode === MINE ? t.prog.plan : t.halls[mode as Hall][0];
   c.fillStyle = BG; c.fillRect(0, 0, W, H);
 
   // başlıq
@@ -30,9 +32,9 @@ export function drawProgram(c: CanvasRenderingContext2D, size: Size, mode: strin
   c.fillStyle = HOT; c.fillRect(L, top, 124, 6);
   put(c, EVENT.name, L, top + 70, 46, 700, INK);
   const icon = (x: number, d: string) => { c.save(); c.translate(x, top + 94); c.scale(1.55, 1.55); c.strokeStyle = HOT; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d)); c.restore(); };
-  const date = EVENT.date ? dateText : EVENT.monthText.split(' ')[0];
+  const date = EVENT.date ? dateText(lang) : t.mon;
   icon(L - 3, CAL); put(c, date, L + 48, top + 124, 31, 600, INK);
-  const x1 = L + 48 + wide(date, 31, 600) + 30; icon(x1, PIN); put(c, EVENT.host, x1 + 46, top + 124, 31, 600, INK);
+  const x1 = L + 48 + wide(date, 31, 600) + 30; icon(x1, PIN); put(c, t.host, x1 + 46, top + 124, 31, 600, INK);
   const big = Math.min(story ? 150 : 118, fit(c, title, story ? 960 : 600, 150, 700)); put(c, title, L - big * 0.05, rule - 36, big, 700, INK);
 
   // aşağı hissə: loqolar, sayt
@@ -42,7 +44,7 @@ export function drawProgram(c: CanvasRenderingContext2D, size: Size, mode: strin
   c.fillStyle = '#fff'; c.beginPath(); c.roundRect(L, foot, box.reduce((n, [w]) => n + w, 0) + 2 * 18 + 2 * 16, 92, 10); c.fill();
   let x = L + 16; logos.forEach((m, i) => { c.drawImage(m, x, foot + 46 - box[i][1] / 2, box[i][0], box[i][1]); x += box[i][0] + 18; });
   put(c, EVENT.url.replace('https://', ''), R, foot + 41, 33, 700, INK, 'right');
-  put(c, 'İlkin proqramdır, dəyişə bilər', R, foot + 79, 26, 500, SOFT, 'right');
+  put(c, t.pic.note, R, foot + 79, 26, 500, SOFT, 'right');
 
   // cədvəl: sətirlər boş yerə görə böyüyür, yer çox qalanda altına şəhər və ya qlobus düşür
   const from = rule + 14, bandH = 76, room = foot - 26 - from - bands.length * (bandH + 14), art = story ? 380 : cityH + 30;
@@ -54,16 +56,16 @@ export function drawProgram(c: CanvasRenderingContext2D, size: Size, mode: strin
   c.fillStyle = SOFT; c.fillRect(L, rule - 1, R - L, 2);
   let y = from;
   const line = (s: Session, a: string, yy: number, f: number, ink: string, hot: string, soft: string, pad: number) => {
-    const note = one ? (s.all ? `${s.from}–${s.to}` : `${s.to}-dək`) : s.hall, nf = Math.max(27, f * 0.76), max = R - pad - x2 - wide(note, nf, 500) - 24;
+    const note = one ? (s.all ? `${s.from}–${s.to}` : t.pic.until(s.to)) : t.halls[s.hall][0], nf = Math.max(27, f * 0.76), max = R - pad - x2 - wide(note, nf, 500) - 24;
     if (a) put(c, a, L + pad, yy, s.all ? f * 0.86 : f, 700, hot);
-    put(c, s.title, x2, yy, fit(c, s.title, max, f, 600), 600, ink); put(c, note, R - pad, yy, nf, 500, soft, 'right');
+    put(c, t.sessions[s.id][0], x2, yy, fit(c, t.sessions[s.id][0], max, f, 600), 600, ink); put(c, note, R - pad, yy, nf, 500, soft, 'right');
   };
-  for (const s of bands) { c.fillStyle = HOT; c.beginPath(); c.roundRect(L, y, R - L, bandH, 10); c.fill(); line(s, 'Bütün gün', y + bandH / 2 + 12, 35, BG, BG, BG, 18); y += bandH + 14; }
+  for (const s of bands) { c.fillStyle = HOT; c.beginPath(); c.roundRect(L, y, R - L, bandH, 10); c.fill(); line(s, t.pic.day, y + bandH / 2 + 12, 35, BG, BG, BG, 18); y += bandH + 14; }
   rows.forEach((s, i) => {
     const same = i > 0 && rows[i - 1].from === s.from;
     if (i) { c.fillStyle = '#ffffff2e'; c.fillRect(same ? x2 : L, y - 1, R - (same ? x2 : L), 2); }
     const mid = y + h / 2; line(s, same ? '' : s.from, more ? mid - fs * 0.12 : mid + fs * 0.35, fs, INK, HOT, SOFT, 0);
-    if (more) put(c, s.text, x2, mid + fs * 0.92, fit(c, s.text, R - x2, fs * 0.7, 500), 500, SOFT);
+    if (more) put(c, t.sessions[s.id][1], x2, mid + fs * 0.92, fit(c, t.sessions[s.id][1], R - x2, fs * 0.7, 500), 500, SOFT);
     y += h;
   });
   if (!story && left >= art) c.drawImage(city, L, foot - 30 - cityH, 960, cityH);

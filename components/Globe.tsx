@@ -1,8 +1,11 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import type { Lang } from '@/lib/event';
 import { CITIES, HOME, drawGlobe } from '@/lib/globe';
+import { T } from '@/lib/text';
 
-export default function Globe() {
+export default function Globe({ lang }: { lang: Lang }) {
+  const t = T[lang];
   const ref = useRef<HTMLCanvasElement>(null), tip = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const cv = ref.current!, c = cv.getContext('2d')!, tag = tip.current!;
@@ -18,7 +21,7 @@ export default function Globe() {
       active = best;
       const hit = spots.find((s) => s[0] === best);
       tag.style.opacity = hit ? '1' : '0';
-      if (hit) { tag.textContent = best < 0 ? 'Bakı, biz buradayıq' : `${CITIES[best][0]}, ${CITIES[best][1]}`; tag.style.transform = `translate(${cv.offsetLeft + hit[1]}px, ${cv.offsetTop + hit[2]}px) translate(-50%, -165%)`; }
+      if (hit) { tag.textContent = best < 0 ? t.hero.here : `${t.cities[CITIES[best][1]] || CITIES[best][0]}, ${CITIES[best][1]}`; tag.style.transform = `translate(${cv.offsetLeft + hit[1]}px, ${cv.offsetTop + hit[2]}px) translate(-50%, -165%)`; }
     };
     const loop = (now: number) => {
       raf = seen ? requestAnimationFrame(loop) : 0;
@@ -55,7 +58,7 @@ export default function Globe() {
   }, []);
   return (
     <div className="globe">
-      <canvas ref={ref} role="img" aria-label="Qlobus: Bakıdan dünyadakı AWS regionlarına gedən xətlər" />
+      <canvas ref={ref} role="img" aria-label={t.hero.globe} />
       <div ref={tip} className="tip" aria-hidden />
     </div>
   );
