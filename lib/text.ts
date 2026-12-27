@@ -48,14 +48,6 @@ const az = {
     phone: 'Açılan siyahıda Instagramı seç.', desk: 'Şəkil kompüterinə düşəcək. Telefondan girsən, birbaşa Instagrama ata bilərsən.', day: 'Bütün gün', until: (h: string) => `${h}-dək`, note: 'Saatlar hələ dəyişə bilər',
   },
   spk: { title: 'Spikerlər', sample: 'Nümunə', and: ' və ', note: 'Üstündə Nümunə yazılanlar hələ real spiker deyil. Kiminlə razılaşsaq, burada yazacağıq.', cta: 'Sən də danışmaq istəyirsən?', text: 'AWS ilə nəsə düzəltmisənsə, gəl danış. İlk dəfə səhnəyə çıxacaqsansa, narahat olma, hazırlaşmağa kömək edəcəyik.', apply: 'Müraciət et', soon: 'Müraciəti tezliklə açırıq' },
-  past: {
-    title: 'Odlar Yurdunda əvvəl nələr olub',
-    list: [
-      ['cyberai', 'Noyabr 2026', 'CyberAI Hackathon', '10 komanda finala çıxdı, mükafat 6000 AZN idi.', 'CyberAI Hackathon iştirakçıları sertifikatlarla səhnədə'],
-      ['gamejam', 'May 2026', 'GameDev Bootcamp', '6 həftə öyrəndilər, 3 gün yarışdılar. Mükafat fondu 16 000 dollar idi.', 'GameDev Bootcamp qalibləri çeklərlə səhnədə'],
-      ['fireland', 'Noyabr 2025', 'FireLand Hackathon', '80-dən çox tələbə 20 komandada iki gün yarışdı.', 'FireLand Hackathon iştirakçıları noutbuk arxasında'],
-    ],
-  },
   quiz: {
     title: 'AWS-i nə qədər bilirsən?', lead: '5 sualdır, bir dəqiqən gedəcək.', yes: 'Düz tapdın.', no: 'Yox, düz deyil.', next: 'Növbəti sual', end: 'Nəticəyə bax', again: 'Bir də yoxla', share: 'Nəticəni paylaş', copied: 'Kopyalandı',
     score: (n: number, all: number) => `${all}-dən ${n} yığdın`, post: (n: number, all: number) => `AWS testində ${all}-dən ${n} yığdım. Sən neçə yığarsan?`,
@@ -152,14 +144,6 @@ const en: typeof az = {
     phone: 'Pick Instagram from the list that opens.', desk: 'The image downloads to your computer. On your phone you can send it straight to Instagram.', day: 'All day', until: (h) => `until ${h}`, note: 'Times may still change',
   },
   spk: { title: 'Speakers', sample: 'Sample', and: ' and ', note: 'Cards marked Sample are not real speakers yet. We will add people here as they confirm.', cta: 'Want to speak too?', text: 'If you have built something with AWS, come and talk about it. If it is your first time on stage, don’t worry, we will help you prepare.', apply: 'Apply', soon: 'Applications open soon' },
-  past: {
-    title: 'Earlier events at Odlar Yurdu',
-    list: [
-      ['cyberai', 'November 2026', 'CyberAI Hackathon', '10 teams made the final. The prize was 6,000 AZN.', 'CyberAI Hackathon participants on stage with certificates'],
-      ['gamejam', 'May 2026', 'GameDev Bootcamp', '6 weeks of learning and 3 days of competing for a $16,000 prize pool.', 'GameDev Bootcamp winners on stage with cheques'],
-      ['fireland', 'November 2025', 'FireLand Hackathon', 'More than 80 students in 20 teams competed for two days.', 'FireLand Hackathon participants at their laptops'],
-    ],
-  },
   quiz: {
     title: 'How well do you know AWS?', lead: '5 questions, about a minute.', yes: 'That’s right.', no: 'Not quite.', next: 'Next question', end: 'See my result', again: 'Try again', share: 'Share my result', copied: 'Copied',
     score: (n, all) => `You got ${n} out of ${all}`, post: (n, all) => `I got ${n} out of ${all} on the AWS quiz. How many can you get?`,

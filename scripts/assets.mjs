@@ -8,16 +8,12 @@ import { feature } from 'topojson-client';
 import { geoContains } from 'd3-geo';
 
 const REPO = 'https://raw.githubusercontent.com/1brah1m0f/oyu-inkubasiya/HEAD/img/';
-const photo = (s) => s.resize(1000, 680, { fit: 'cover', position: 'bottom' });
 // [fayl, ünvan, emal, ünvan açılmasa: başqa ünvan, emal]
 const FILES = [
   ['logo/oyu.webp', 'https://oyu.edu.az/source-media/brand/oyu-logo.png', (s) => s.resize(240, 240, { fit: 'inside' }),
     REPO + 'yol-scd.webp', (s) => s.extract({ left: 65, top: 594, width: 67, height: 67 }).resize(134)],
   ['logo/inkubasiya.webp', REPO + 'logo.webp', (s) => s],
   ['logo/luhive.webp', REPO + 'luhive-logo.webp', (s) => s.linear(1.06, 0)], // fonunu tam ağ edir
-  ['foto/cyberai.webp', REPO + 'stage.webp', photo],
-  ['foto/gamejam.webp', REPO + 'yol-jam.webp', photo],
-  ['foto/fireland.webp', REPO + 'yol-fireland.webp', (s) => s.resize(1000, 680, { fit: 'cover' })],
 ];
 const load = async (url) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(20000) });

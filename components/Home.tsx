@@ -57,13 +57,6 @@ export default function Home({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section className="band" id="evvel">
-          <h2>{t.past.title}</h2>
-          <div className="past">{t.past.list.map(([f, d, h, p, alt]) => (
-            <article key={f}><img src={`/foto/${f}.webp`} alt={alt} width={1000} height={680} loading="lazy" /><time>{d}</time><h3>{h}</h3><p>{p}</p></article>
-          ))}</div>
-        </section>
-
         <section className="band orange" id="test">
           <div className="split"><div><h2>{t.quiz.title}</h2><p className="lead">{t.quiz.lead}</p></div><Quiz lang={lang} /></div>
         </section>
