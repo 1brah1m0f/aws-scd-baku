@@ -56,7 +56,7 @@ const az = {
     you: 'Sənin Adın', left: ['gün sonra aprel', 'gün sonra görüşürük'], ticket: ['Tarix', 'Məkan', 'Təşkilatçı'], qr: 'Proqram saytda', pal: 'Dostum', come: ['sən', 'də gəl'],
   },
   sp: {
-    title: 'Sponsorlar', luhive: 'İcmalar və tədbirlər üçün platforma', replit: 'Replit-in Bakıdakı icması', cta: 'Siz də qoşulmaq istəyirsiniz?',
+    title: 'Sponsorlar', cta: 'Siz də qoşulmaq istəyirsiniz?',
     offer: [['Stend', 'İkinci zalda bütün gün tələbələrlə üzbəüz danışırsınız'], ['Workshop', 'Öz texnologiyanızı tələbələrlə birlikdə işlədib göstərirsiniz'], ['Səhnə', 'Açılışda özünüzü tanıdırsınız, paneldə danışırsınız'], ['Loqo', 'Saytda, səhnədə, beyclərdə və postlarda sizi görürlər']],
     write: 'Bizə yazın', soon: 'Müraciəti tezliklə açırıq',
   },
@@ -140,7 +140,7 @@ const en: typeof az = {
     you: 'Your Name', left: ['days until April', 'days until we meet'], ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'],
   },
   sp: {
-    title: 'Sponsors', luhive: 'A platform for communities and events', replit: 'The Replit community in Baku', cta: 'Want to join them?',
+    title: 'Sponsors', cta: 'Want to join them?',
     offer: [['Stand', 'You talk to students face to face in the second hall all day'], ['Workshop', 'You show students your technology by using it with them'], ['Stage', 'You introduce yourself at the opening and speak on the panel'], ['Logo', 'People see you on the site, the stage, the badges and our posts']],
     write: 'Write to us', soon: 'Applications open soon',
   },
