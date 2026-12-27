@@ -52,8 +52,8 @@ const az = {
     title: 'Gəldiyini hamı bilsin', lead: 'Adını yaz, dizayn seç, istəsən şəklini də qoy. Sonra post və ya story kimi paylaş.', name: 'Adın, soyadın', nameEx: 'Məsələn, Aysel Quliyeva', friend: 'Kimi çağırırsan?', friendEx: 'Dostunun adı',
     photo: 'Şəklini əlavə et', photo2: 'Şəkli dəyiş', bad: 'Bu şəkil açılmadı. JPG və ya PNG seç.', verb: 'Yazı', color: 'Rəng', size: 'Ölçü', go: 'Yüklə və paylaş', note: 'Bu kart qeydiyyat deyil. Adını və şəklini heç yerə göndərmirik, səndə qalır.', alt: 'Paylaşım kartı', pick: 'Dizayn seç',
     verbs: ['Mən gəlirəm', 'Mən qoşuluram', 'Mən çıxış edirəm', 'Mən təşkil edirəm'], themes: { narinci: 'Narıncı', qara: 'Qara', boz: 'Boz' },
-    names: { qlobus: 'Qlobus', portret: 'Portret', say: 'Geri sayım', bilet: 'Bilet', cagiris: 'Çağırış', dalga: 'Dalğa' },
-    you: 'Sənin Adın', place: 'Bakı, Azərbaycan', started: 'Geri sayım başlayıb', left: ['gün sonra aprel', 'gün sonra görüşürük'], ticket: ['Tarix', 'Məkan', 'Təşkilatçı'], qr: 'Proqram saytda', pal: 'Dostum', come: ['sən', 'də gəl'], calls: (n: string) => `${n} çağırır`,
+    names: { qlobus: 'Qlobus', baki: 'Bakı', foto: 'Şəkil', say: 'Geri sayım', bilet: 'Bilet', cagiris: 'Çağırış' },
+    you: 'Sənin Adın', left: ['gün sonra aprel', 'gün sonra görüşürük'], ticket: ['Tarix', 'Məkan', 'Təşkilatçı'], qr: 'Proqram saytda', pal: 'Dostum', come: ['sən', 'də gəl'],
   },
   sp: {
     title: 'Sponsorlar', luhive: 'İcmalar və tədbirlər üçün platforma', replit: 'Replit-in Bakıdakı icması', cta: 'Siz də qoşulmaq istəyirsiniz?',
@@ -136,8 +136,8 @@ const en: typeof az = {
     title: 'Tell people you’re coming', lead: 'Type your name, pick a design and add your photo if you like. Then share it as a post or a story.', name: 'Your name', nameEx: 'For example, Aysel Guliyeva', friend: 'Who are you inviting?', friendEx: 'Your friend’s name',
     photo: 'Add your photo', photo2: 'Change photo', bad: 'That image did not open. Pick a JPG or PNG.', verb: 'Text', color: 'Colour', size: 'Size', go: 'Download and share', note: 'This card is not a registration. We don’t send your name or photo anywhere, they stay with you.', alt: 'Share card', pick: 'Choose a design',
     verbs: ['I’m going', 'I’m joining', 'I’m speaking', 'I’m organising'], themes: { narinci: 'Orange', qara: 'Black', boz: 'Grey' },
-    names: { qlobus: 'Globe', portret: 'Portrait', say: 'Countdown', bilet: 'Ticket', cagiris: 'Invite', dalga: 'Wave' },
-    you: 'Your Name', place: 'Baku, Azerbaijan', started: 'The countdown is on', left: ['days until April', 'days until we meet'], ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'], calls: (n) => `${n} invites you`,
+    names: { qlobus: 'Globe', baki: 'Baku', foto: 'Photo', say: 'Countdown', bilet: 'Ticket', cagiris: 'Invite' },
+    you: 'Your Name', left: ['days until April', 'days until we meet'], ticket: ['Date', 'Venue', 'Organiser'], qr: 'Schedule online', pal: 'My friend', come: ['come', 'with me'],
   },
   sp: {
     title: 'Sponsors', luhive: 'A platform for communities and events', replit: 'The Replit community in Baku', cta: 'Want to join them?',

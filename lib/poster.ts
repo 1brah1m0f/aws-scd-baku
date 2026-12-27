@@ -1,7 +1,7 @@
 // Proqramı Instagram üçün şəkil kimi çəkir: post 1080×1350, story 1080×1920
 import { EVENT, Hall, Lang, PROGRAM, Session } from './event';
 import { T, dateText } from './text';
-import { fit, put, setFont } from './cards';
+import { CAL, PIN, fit, put, setFont } from './cards';
 import { HOME, drawGlobe } from './globe.js';
 import { FONT } from './dots';
 
@@ -10,8 +10,6 @@ export const SIZES = { post: [1080, 1350], story: [1080, 1920] };
 export type Size = keyof typeof SIZES;
 
 const BG = '#131416', INK = '#ffffff', HOT = '#fb8a1c', SOFT = '#c9cace', L = 60, R = 1020;
-const CAL = 'M5.5 4.5h13a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3zM2.5 10h19M7.5 2v5M16.5 2v5M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.7h.01M12 17.7h.01';
-const PIN = 'M12 22.5C9 18 4.5 14.5 4.5 9.3a7.5 7.5 0 0 1 15 0C19.5 14.5 15 18 12 22.5zM14.7 9.3a2.7 2.7 0 1 1-5.4 0a2.7 2.7 0 1 1 5.4 0z';
 
 let art: Promise<HTMLImageElement[]> | null = null;
 export const loadArt = () => (art ??= Promise.all([

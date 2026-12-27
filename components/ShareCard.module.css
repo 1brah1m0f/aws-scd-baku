@@ -14,6 +14,7 @@
 .file{position:relative;cursor:pointer}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .file:focus-within{outline:3px solid var(--or);outline-offset:3px}
+.add{margin-top:10px}
 .go{margin-top:24px}
 @media(max-width:940px){.box{grid-template-columns:minmax(0,1fr)}.view{grid-column:1;grid-row:auto;order:1;max-width:560px;margin-bottom:28px}.form{order:2}}
 @media(max-width:560px){.view{grid-template-columns:minmax(0,1fr)}.strip{order:-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.strip button{font-size:13px;line-height:1.2}}
